@@ -78,10 +78,13 @@ For the selected ROGII competition:
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts/download_rogii.ps1
 powershell -ExecutionPolicy Bypass -File scripts/run_rogii_baseline.ps1
+powershell -ExecutionPolicy Bypass -File scripts/push_rogii_kernel.ps1
 ```
 
 If the download step returns `403`, open the competition page and accept the rules first:
 https://www.kaggle.com/competitions/rogii-wellbore-geology-prediction
+
+ROGII is a notebooks-only competition, so the Kaggle submission must be produced by a Kaggle Notebook. The local CSV is used for validation and format checks; the actual competition submission should come from the pushed kernel output named `submission.csv`.
 
 ## Notes
 

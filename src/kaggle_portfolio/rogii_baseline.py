@@ -6,7 +6,6 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from sklearn.metrics import mean_squared_error
 
 
 COMPETITION = "rogii-wellbore-geology-prediction"
@@ -136,9 +135,10 @@ def local_tail_validation(data_dir: Path, validation_fraction: float) -> dict[st
     if not y_true:
         return {}
 
-    rmse = mean_squared_error(y_true, y_pred, squared=False)
+    errors = np.asarray(y_true, dtype=float) - np.asarray(y_pred, dtype=float)
+    rmse = float(np.sqrt(np.mean(errors**2)))
     return {
-        "local_tail_validation_rmse": float(rmse),
+        "local_tail_validation_rmse": rmse,
         "local_tail_validation_points": int(len(y_true)),
     }
 
@@ -167,4 +167,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

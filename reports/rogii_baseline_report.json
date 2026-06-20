@@ -1,0 +1,13 @@
+{
+  "baseline": "TVT_input linear interpolation",
+  "data_dir": "C:\\Users\\w\\Desktop\\kaggle\\data\\raw\\rogii-wellbore-geology-prediction",
+  "local_tail_validation_rmse": 19.100521180290677,
+  "local_tail_validation_points": 1018140,
+  "output": "C:\\Users\\w\\Desktop\\kaggle\\outputs\\submissions\\rogii_tvt_input_interpolation.csv",
+  "rows": 14151,
+  "test_wells": 3,
+  "missing_ids_filled": 0,
+  "prediction_min": 11604.820000000002,
+  "prediction_max": 12223.54,
+  "prediction_mean": 11906.410267825599
+}

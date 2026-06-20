@@ -31,3 +31,31 @@ Implemented a ROGII-specific baseline design:
 - Add a local tail-masking validation routine for a first leakage-aware sanity check.
 
 This baseline is intentionally simple. It creates a reproducible lower bound before adding trajectory, Gamma Ray, geology-surface, and typewell correlation features.
+
+## 2026-06-20 - First Local Baseline Run
+
+Downloaded and inspected ROGII data after accepting competition rules.
+
+Data observations:
+
+- The local public test folder contains 3 example wells.
+- `sample_submission.csv` has 14,151 rows.
+- Train horizontal well files include `MD`, `X`, `Y`, `Z`, geological surface columns, `TVT`, `GR`, and `TVT_input`.
+- Test horizontal well files include `MD`, `X`, `Y`, `Z`, `GR`, and `TVT_input`.
+- `TVT_input` has large missing regions, matching the evaluation-zone setup.
+
+Baseline result:
+
+- Method: linear interpolation over `TVT_input`.
+- Local tail-mask RMSE: 19.1005.
+- Validation points: 1,018,140.
+- Generated submission rows: 14,151.
+- Missing IDs filled: 0.
+
+Submission note:
+
+- Direct CSV upload is not accepted because this is a notebooks-only competition.
+- Added a Kaggle script kernel under `kaggle_kernel/` to generate `/kaggle/working/submission.csv`.
+- Kaggle kernel v3 completed successfully.
+- Official submission reference: `53875498`.
+- Initial status after submission: pending.
