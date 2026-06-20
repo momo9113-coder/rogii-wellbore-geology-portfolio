@@ -1,0 +1,39 @@
+{
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "python_executable": "C:\\Users\\w\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+  "tools": {
+    "python": "C:\\Users\\w\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE",
+    "py": "C:\\Users\\w\\AppData\\Local\\Microsoft\\WindowsApps\\py.EXE",
+    "pip": "C:\\Users\\w\\AppData\\Local\\Python\\bin\\pip.EXE",
+    "git": "C:\\Program Files\\Git\\cmd\\git.EXE",
+    "kaggle": null,
+    "conda": null,
+    "uv": null,
+    "nvidia-smi": "C:\\Windows\\system32\\nvidia-smi.EXE",
+    "code": null
+  },
+  "packages": {
+    "numpy": "2.4.3",
+    "pandas": "3.0.1",
+    "sklearn": "1.8.0",
+    "scipy": "1.17.1",
+    "matplotlib": "3.10.8",
+    "seaborn": "0.13.2",
+    "jupyterlab": "4.5.6",
+    "torch": "2.11.0",
+    "lightning": "2.6.1",
+    "xgboost": null,
+    "lightgbm": null,
+    "catboost": null,
+    "optuna": null,
+    "polars": null,
+    "duckdb": null,
+    "pyarrow": null,
+    "kaggle": "2.2.2",
+    "shap": null,
+    "plotly": null
+  },
+  "kaggle_token_exists": false,
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU, 592.01, 8151 MiB"
+}

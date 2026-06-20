@@ -1,0 +1,13 @@
+kaggle
+xgboost
+lightgbm
+catboost
+optuna
+shap
+plotly
+rich
+typer
+polars
+duckdb
+pyarrow
+

@@ -1,0 +1,40 @@
+# Secrets
+.env
+.secrets/
+.kaggle/
+kaggle.json
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Data and local artifacts
+data/raw/**
+data/interim/**
+data/processed/**
+models/**
+*.pkl
+*.joblib
+*.pt
+*.pth
+*.ckpt
+
+# Keep directory placeholders
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+!data/processed/.gitkeep
+!models/.gitkeep
+
+# Notebooks
+.ipynb_checkpoints/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+
