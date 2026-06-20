@@ -1,39 +1,49 @@
-# Competition Profile
+# ROGII Wellbore Geology Prediction
 
-Fill this file immediately after selecting the Kaggle competition.
+Selected on: 2026-06-20
 
 ## Basic Info
 
-- Competition name:
-- Kaggle URL:
-- Competition slug:
-- Domain: tabular / computer vision / NLP / time series / multimodal / other
-- Deadline:
-- Evaluation metric:
-- Team size:
-- Public/private leaderboard split:
-- Submission limit:
+- Competition name: ROGII Wellbore Geology Prediction
+- Kaggle URL: https://www.kaggle.com/competitions/rogii-wellbore-geology-prediction
+- Competition slug: `rogii-wellbore-geology-prediction`
+- Domain: engineering ML / geoscience / structured sequence regression
+- Deadline: 2026-08-05 23:59 UTC
+- Entry deadline: 2026-07-29 23:59 UTC
+- Evaluation metric: RMSE
+- Target column: `tvt`
+- Submission format: `id,tvt`
+- Status: selected as primary competition; data download pending Kaggle rules acceptance
 
 ## Fit For MSc Application
 
-- Technical concepts demonstrated:
-- Engineering concepts demonstrated:
-- Domain relevance to intended programs:
-- Why this competition is feasible before September 2026:
-- Portfolio story in one sentence:
+- Technical concepts demonstrated: sequence/tabular regression, validation design, feature engineering, model comparison, error analysis, uncertainty discussion.
+- Engineering concepts demonstrated: well trajectory interpretation, geological reference-log correlation, physically meaningful prediction under partial observation.
+- Domain relevance to intended programs: suitable for data science, AI, industrial engineering, petroleum/geological engineering, and broader engineering analytics programs.
+- Why this competition is feasible before September 2026: final deadline is 2026-08-05, leaving most of August for repository polishing, CV packaging, and interview preparation.
+- Portfolio story in one sentence: Built a reproducible machine learning pipeline to predict geological position along horizontal wells from drilling and reference-log data, emphasizing validation rigor, physical plausibility, and explainable engineering decisions.
 
 ## Baseline Plan
 
 - Data files:
-- Target column:
-- ID column:
-- Metric implementation:
+  - `train/{WELLNAME}__horizontal_well.csv`
+  - `train/{WELLNAME}__typewell.csv`
+  - `train/{WELLNAME}.png`
+  - `test/{WELLNAME}__horizontal_well.csv`
+  - `test/{WELLNAME}__typewell.csv`
+  - `sample_submission.csv`
+- Target column: `TVT` in train, submitted as lowercase `tvt`
+- ID column: `id`, formatted as `{WELLNAME}_{row_index}`
+- Metric implementation: RMSE
 - First baseline model:
-- Expected first deliverable date:
+  - Start with `TVT_input` interpolation and nearby trajectory/log features.
+  - Add well-level grouped validation.
+  - Progress to gradient boosting once data structure is inspected.
+- Expected first deliverable date: as soon as Kaggle rules are accepted and data can be downloaded.
 
 ## Improvement Log
 
 | Date | Version | Change | Local CV | Public LB | Notes |
 | --- | --- | --- | --- | --- | --- |
 | 2026-06-20 | v0 | Project scaffold | - | - | Waiting for Kaggle API token and competition choice |
-
+| 2026-06-20 | v1 | Selected ROGII as primary competition | - | - | Data download blocked until competition rules are accepted on Kaggle |

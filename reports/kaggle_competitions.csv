@@ -1,0 +1,21 @@
+ref,deadline,category,reward,teamCount,userHasEntered
+https://www.kaggle.com/competitions/llm-classification-finetuning,2030-07-01 23:59:00,Getting Started,Knowledge,270,False
+https://www.kaggle.com/competitions/gan-getting-started,2030-07-01 23:59:00,Getting Started,Knowledge,0,False
+https://www.kaggle.com/competitions/contradictory-my-dear-watson,2030-07-01 23:59:00,Getting Started,Knowledge,93,False
+https://www.kaggle.com/competitions/store-sales-time-series-forecasting,2030-06-30 23:59:00,Getting Started,Knowledge,1321,False
+https://www.kaggle.com/competitions/tpu-getting-started,2030-06-03 23:59:00,Getting Started,Knowledge,80,False
+https://www.kaggle.com/competitions/home-data-for-ml-course,2030-01-01 23:59:00,Getting Started,Knowledge,4054,False
+https://www.kaggle.com/competitions/spaceship-titanic,2030-01-01 00:00:00,Getting Started,Knowledge,2192,False
+https://www.kaggle.com/competitions/nlp-getting-started,2030-01-01 00:00:00,Getting Started,Knowledge,929,False
+https://www.kaggle.com/competitions/connectx,2030-01-01 00:00:00,Getting Started,Knowledge,493,False
+https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques,2030-01-01 00:00:00,Getting Started,Knowledge,5021,False
+https://www.kaggle.com/competitions/titanic,2030-01-01 00:00:00,Getting Started,Knowledge,12631,False
+https://www.kaggle.com/competitions/digit-recognizer,2030-01-01 00:00:00,Getting Started,Knowledge,1670,False
+https://www.kaggle.com/competitions/arc-prize-2026-paper-track,2026-11-09 23:59:00,Featured,"450,000 Usd",74,False
+https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-2,2026-11-02 23:59:00,Featured,"700,000 Usd",896,False
+https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3,2026-11-02 23:59:00,Featured,"850,000 Usd",1310,False
+https://www.kaggle.com/competitions/pokemon-tcg-ai-battle-challenge-strategy,2026-09-13 23:59:00,Featured,"240,000 Usd",50,False
+https://www.kaggle.com/competitions/ai-agent-security-multi-step-tool-attacks,2026-09-01 23:59:00,Featured,"50,000 Usd",870,False
+https://www.kaggle.com/competitions/pokemon-tcg-ai-battle,2026-08-16 23:59:00,Featured,Knowledge,2171,False
+https://www.kaggle.com/competitions/rogii-wellbore-geology-prediction,2026-08-05 23:59:00,Featured,"50,000 Usd",3330,False
+https://www.kaggle.com/competitions/neurogolf-2026,2026-07-15 23:59:00,Research,"50,000 Usd",2147,False

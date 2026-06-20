@@ -1,0 +1,167 @@
+{
+  "generated_at": "2026-06-20T07:56:14.145260+00:00",
+  "count": 20,
+  "output": "reports\\kaggle_competitions.csv",
+  "competitions": [
+    {
+      "ref": "https://www.kaggle.com/competitions/llm-classification-finetuning",
+      "deadline": "2030-07-01 23:59:00",
+      "category": "Getting Started",
+      "reward": "Knowledge",
+      "teamCount": "270",
+      "userHasEntered": "False"
+    },
+    {
+      "ref": "https://www.kaggle.com/competitions/gan-getting-started",
+      "deadline": "2030-07-01 23:59:00",
+      "category": "Getting Started",
+      "reward": "Knowledge",
+      "teamCount": "0",
+      "userHasEntered": "False"
+    },
+    {
+      "ref": "https://www.kaggle.com/competitions/contradictory-my-dear-watson",
+      "deadline": "2030-07-01 23:59:00",
+      "category": "Getting Started",
+      "reward": "Knowledge",
+      "teamCount": "93",
+      "userHasEntered": "False"
+    },
+    {
+      "ref": "https://www.kaggle.com/competitions/store-sales-time-series-forecasting",
+      "deadline": "2030-06-30 23:59:00",
+      "category": "Getting Started",
+      "reward": "Knowledge",
+      "teamCount": "1321",
+      "userHasEntered": "False"
+    },
+    {
+      "ref": "https://www.kaggle.com/competitions/tpu-getting-started",
+      "deadline": "2030-06-03 23:59:00",
+      "category": "Getting Started",
+      "reward": "Knowledge",
+      "teamCount": "80",
+      "userHasEntered": "False"
+    },
+    {
+      "ref": "https://www.kaggle.com/competitions/home-data-for-ml-course",
+      "deadline": "2030-01-01 23:59:00",
+      "category": "Getting Started",
+      "reward": "Knowledge",
+      "teamCount": "4054",
+      "userHasEntered": "False"
+    },
+    {
+      "ref": "https://www.kaggle.com/competitions/spaceship-titanic",
+      "deadline": "2030-01-01 00:00:00",
+      "category": "Getting Started",
+      "reward": "Knowledge",
+      "teamCount": "2192",
+      "userHasEntered": "False"
+    },
+    {
+      "ref": "https://www.kaggle.com/competitions/nlp-getting-started",
+      "deadline": "2030-01-01 00:00:00",
+      "category": "Getting Started",
+      "reward": "Knowledge",
+      "teamCount": "929",
+      "userHasEntered": "False"
+    },
+    {
+      "ref": "https://www.kaggle.com/competitions/connectx",
+      "deadline": "2030-01-01 00:00:00",
+      "category": "Getting Started",
+      "reward": "Knowledge",
+      "teamCount": "493",
+      "userHasEntered": "False"
+    },
+    {
+      "ref": "https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques",
+      "deadline": "2030-01-01 00:00:00",
+      "category": "Getting Started",
+      "reward": "Knowledge",
+      "teamCount": "5021",
+      "userHasEntered": "False"
+    },
+    {
+      "ref": "https://www.kaggle.com/competitions/titanic",
+      "deadline": "2030-01-01 00:00:00",
+      "category": "Getting Started",
+      "reward": "Knowledge",
+      "teamCount": "12631",
+      "userHasEntered": "False"
+    },
+    {
+      "ref": "https://www.kaggle.com/competitions/digit-recognizer",
+      "deadline": "2030-01-01 00:00:00",
+      "category": "Getting Started",
+      "reward": "Knowledge",
+      "teamCount": "1670",
+      "userHasEntered": "False"
+    },
+    {
+      "ref": "https://www.kaggle.com/competitions/arc-prize-2026-paper-track",
+      "deadline": "2026-11-09 23:59:00",
+      "category": "Featured",
+      "reward": "450,000 Usd",
+      "teamCount": "74",
+      "userHasEntered": "False"
+    },
+    {
+      "ref": "https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-2",
+      "deadline": "2026-11-02 23:59:00",
+      "category": "Featured",
+      "reward": "700,000 Usd",
+      "teamCount": "896",
+      "userHasEntered": "False"
+    },
+    {
+      "ref": "https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3",
+      "deadline": "2026-11-02 23:59:00",
+      "category": "Featured",
+      "reward": "850,000 Usd",
+      "teamCount": "1310",
+      "userHasEntered": "False"
+    },
+    {
+      "ref": "https://www.kaggle.com/competitions/pokemon-tcg-ai-battle-challenge-strategy",
+      "deadline": "2026-09-13 23:59:00",
+      "category": "Featured",
+      "reward": "240,000 Usd",
+      "teamCount": "50",
+      "userHasEntered": "False"
+    },
+    {
+      "ref": "https://www.kaggle.com/competitions/ai-agent-security-multi-step-tool-attacks",
+      "deadline": "2026-09-01 23:59:00",
+      "category": "Featured",
+      "reward": "50,000 Usd",
+      "teamCount": "870",
+      "userHasEntered": "False"
+    },
+    {
+      "ref": "https://www.kaggle.com/competitions/pokemon-tcg-ai-battle",
+      "deadline": "2026-08-16 23:59:00",
+      "category": "Featured",
+      "reward": "Knowledge",
+      "teamCount": "2171",
+      "userHasEntered": "False"
+    },
+    {
+      "ref": "https://www.kaggle.com/competitions/rogii-wellbore-geology-prediction",
+      "deadline": "2026-08-05 23:59:00",
+      "category": "Featured",
+      "reward": "50,000 Usd",
+      "teamCount": "3330",
+      "userHasEntered": "False"
+    },
+    {
+      "ref": "https://www.kaggle.com/competitions/neurogolf-2026",
+      "deadline": "2026-07-15 23:59:00",
+      "category": "Research",
+      "reward": "50,000 Usd",
+      "teamCount": "2147",
+      "userHasEntered": "False"
+    }
+  ]
+}
