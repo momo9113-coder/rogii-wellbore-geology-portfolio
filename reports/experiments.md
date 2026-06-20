@@ -21,3 +21,13 @@ Next experiment:
 - Inspect well-level file structure.
 - Build a naive `TVT_input` interpolation baseline.
 
+## 2026-06-20 - Baseline Design
+
+Implemented a ROGII-specific baseline design:
+
+- Use `TVT_input` as the primary signal.
+- Fill hidden evaluation zones with linear interpolation and bidirectional fill.
+- Generate Kaggle submission rows in `id,tvt` format.
+- Add a local tail-masking validation routine for a first leakage-aware sanity check.
+
+This baseline is intentionally simple. It creates a reproducible lower bound before adding trajectory, Gamma Ray, geology-surface, and typewell correlation features.

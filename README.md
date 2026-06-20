@@ -73,6 +73,16 @@ python src/kaggle_portfolio/baseline_tabular.py `
   --output outputs/submissions/baseline.csv
 ```
 
+For the selected ROGII competition:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/download_rogii.ps1
+powershell -ExecutionPolicy Bypass -File scripts/run_rogii_baseline.ps1
+```
+
+If the download step returns `403`, open the competition page and accept the rules first:
+https://www.kaggle.com/competitions/rogii-wellbore-geology-prediction
+
 ## Notes
 
 This project intentionally starts with a robust tabular baseline because it is fast, auditable, and easy to explain. If the selected competition is image, NLP, audio, or time-series heavy, add a task-specific pipeline under `src/kaggle_portfolio/` and keep the same documentation and experiment discipline.
