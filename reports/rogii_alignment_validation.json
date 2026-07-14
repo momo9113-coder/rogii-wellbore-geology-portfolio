@@ -1,0 +1,110 @@
+{
+  "source_note": "Beam-search family reimplemented from publicly shared ROGII methods; see docs/08_public_method_sources.md.",
+  "data_dir": "data\\raw\\rogii-wellbore-geology-prediction",
+  "wells_requested": 773,
+  "wells_processed": 773,
+  "rows_evaluated": 3783989,
+  "elapsed_seconds": 24.678341150283813,
+  "ranking": [
+    "beam_mean",
+    "flat",
+    "stiff",
+    "beam_median",
+    "cons",
+    "core_mean",
+    "vcons",
+    "mid",
+    "cons_sm5",
+    "sm5",
+    "loose",
+    "vloose",
+    "slope_recent",
+    "slope_all"
+  ],
+  "methods": {
+    "cons": {
+      "pooled_rmse": 16.022348201451155,
+      "mean_well_rmse": 12.844013442505538,
+      "median_well_rmse": 10.522819225172043,
+      "p90_well_rmse": 22.74869642965092
+    },
+    "loose": {
+      "pooled_rmse": 16.313786842109828,
+      "mean_well_rmse": 12.997347121357368,
+      "median_well_rmse": 10.676031366551051,
+      "p90_well_rmse": 22.70895854403038
+    },
+    "vcons": {
+      "pooled_rmse": 16.046551219756598,
+      "mean_well_rmse": 12.914145621889055,
+      "median_well_rmse": 10.623621584031945,
+      "p90_well_rmse": 22.831547809108386
+    },
+    "sm5": {
+      "pooled_rmse": 16.31283593786651,
+      "mean_well_rmse": 13.02568361768209,
+      "median_well_rmse": 10.667500987049575,
+      "p90_well_rmse": 22.82190746043855
+    },
+    "vloose": {
+      "pooled_rmse": 17.23084513902275,
+      "mean_well_rmse": 13.632348635334267,
+      "median_well_rmse": 10.837540945954615,
+      "p90_well_rmse": 25.872142927919796
+    },
+    "mid": {
+      "pooled_rmse": 16.081027623969636,
+      "mean_well_rmse": 12.90029030462942,
+      "median_well_rmse": 10.624108671458,
+      "p90_well_rmse": 22.751678324130783
+    },
+    "stiff": {
+      "pooled_rmse": 15.942230670944976,
+      "mean_well_rmse": 12.763943198845814,
+      "median_well_rmse": 10.316658370184438,
+      "p90_well_rmse": 22.861095347096157
+    },
+    "beam_mean": {
+      "pooled_rmse": 15.774730285689559,
+      "mean_well_rmse": 12.587058093613763,
+      "median_well_rmse": 10.027636837981381,
+      "p90_well_rmse": 22.027813928030294
+    },
+    "beam_median": {
+      "pooled_rmse": 15.986936146429015,
+      "mean_well_rmse": 12.7904024453889,
+      "median_well_rmse": 10.445601311974444,
+      "p90_well_rmse": 22.69632516202451
+    },
+    "cons_sm5": {
+      "pooled_rmse": 16.094994083568107,
+      "mean_well_rmse": 12.866321428655535,
+      "median_well_rmse": 10.522513418355125,
+      "p90_well_rmse": 22.679198065990345
+    },
+    "core_mean": {
+      "pooled_rmse": 16.027878973985157,
+      "mean_well_rmse": 12.81885985756734,
+      "median_well_rmse": 10.568895511208975,
+      "p90_well_rmse": 22.765629286451148
+    },
+    "flat": {
+      "pooled_rmse": 15.90985287073455,
+      "mean_well_rmse": 12.812466352749581,
+      "median_well_rmse": 10.665140786694133,
+      "p90_well_rmse": 22.972536567136345
+    },
+    "slope_all": {
+      "pooled_rmse": 1260.1653622656715,
+      "mean_well_rmse": 1111.8371420872072,
+      "median_well_rmse": 1086.3509886885868,
+      "p90_well_rmse": 1593.8267368130855
+    },
+    "slope_recent": {
+      "pooled_rmse": 123.76372586238809,
+      "mean_well_rmse": 59.32955684586187,
+      "median_well_rmse": 35.07539441862453,
+      "p90_well_rmse": 131.20389686236783
+    }
+  }
+}

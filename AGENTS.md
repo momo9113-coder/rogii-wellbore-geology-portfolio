@@ -1,6 +1,6 @@
 # Project Handoff
 
-Last updated: 2026-07-14.
+Last updated: 2026-07-15.
 
 ## Scope
 
@@ -20,10 +20,12 @@ This repository is the Kaggle portfolio project. Do not turn it into a general p
 - Deadline: 2026-08-05 23:59 UTC
 - Metric: RMSE, lower is better
 - Submission mode: Kaggle Notebook only
-- Kaggle kernel: `momo9113/rogii-tvt-input-interpolation-baseline`
+- Baseline kernel: `momo9113/rogii-tvt-input-interpolation-baseline`
+- Current kernel: `momo9113/rogii-deterministic-particle-filter-v002`, version 1
 - First submission ref: `53875498`
-- Score/rank on 2026-07-14: 15.883, rank 4041 / 4882
-- Near-term target: <= 9.605 (top 50% threshold on 2026-07-14)
+- Current submission ref: `54702522`
+- Score/rank on 2026-07-15: 12.070, rank 3188 / 4930
+- Near-term target: <= 9.567 (top 50% threshold on 2026-07-15)
 - Git branch: `master`
 - Git remote: not configured as of 2026-07-14
 
@@ -31,7 +33,8 @@ This repository is the Kaggle portfolio project. Do not turn it into a general p
 
 - Run Kaggle as `python -m kaggle`; `kaggle.exe` is not on PATH.
 - Python: 3.14.3
-- Core packages already installed: numpy, pandas, scikit-learn, scipy, matplotlib, seaborn, JupyterLab
+- Core and modeling packages installed: numpy, pandas, scikit-learn, scipy, matplotlib, seaborn, JupyterLab, Numba, XGBoost, LightGBM, CatBoost, Optuna, SHAP, Plotly
+- XGBoost has a CUDA 12.9 build; verify actual GPU execution per pipeline.
 - GPU: RTX 5060 Laptop GPU, 8 GB
 - Installed PyTorch is CPU-only; do not assume CUDA works.
 - Git is configured locally/globally. Do not overwrite identity settings.
@@ -50,11 +53,11 @@ This repository is the Kaggle portfolio project. Do not turn it into a general p
 cd C:\Users\w\Desktop\kaggle
 python scripts/check_environment.py
 python -m kaggle competitions submissions -c rogii-wellbore-geology-prediction
-python src/kaggle_portfolio/rogii_baseline.py
-python -m kaggle kernels status momo9113/rogii-tvt-input-interpolation-baseline
+python src/kaggle_portfolio/rogii_alignment.py --mode validate
+python -m kaggle kernels status momo9113/rogii-deterministic-particle-filter-v002
 git status --short
 ```
 
 ## Working Rule
 
-Prioritize validation quality, per-well error analysis, and reproducibility over submission volume. Record each material experiment in `reports/experiments.md` and commit coherent milestones only.
+Prioritize validation quality, per-well error analysis, and reproducibility over submission volume. The next technical milestone is a leakage-aware grouped residual model or spatial formation feature pipeline that can credibly approach RMSE 9.5. Record each material experiment in `reports/experiments.md` and commit coherent milestones only.

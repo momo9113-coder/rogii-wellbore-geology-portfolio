@@ -13,7 +13,7 @@ Selected on: 2026-06-20
 - Evaluation metric: RMSE
 - Target column: `tvt`
 - Submission format: `id,tvt`
-- Status: active; rules accepted, data downloaded, baseline submitted
+- Status: active; rules accepted, data downloaded, v001 and v002 submitted
 
 ## Fit For MSc Application
 
@@ -40,10 +40,10 @@ Selected on: 2026-06-20
   - Add well-level grouped validation.
   - Progress to gradient boosting once data structure is inspected.
 - First deliverable completed: 2026-06-20.
-- Current public score: 15.883.
-- Current public rank: 4041 / 4882 as of 2026-07-14.
-- Near-term target: score <= 9.605 (top 50% threshold as of 2026-07-14).
-- Stretch target: score <= 7.568 (top 30% threshold as of 2026-07-14).
+- Current public score: 12.070.
+- Current public rank: 3188 / 4930 as of 2026-07-15.
+- Near-term target: score <= 9.567 (top 50% threshold as of 2026-07-15).
+- Stretch target: score <= 7.552 (top 30% threshold as of 2026-07-15).
 
 ## Improvement Log
 
@@ -53,3 +53,5 @@ Selected on: 2026-06-20
 | 2026-06-20 | v1 | Selected ROGII as primary competition | - | - | Data download blocked until competition rules are accepted on Kaggle |
 | 2026-06-20 | v2 | `TVT_input` interpolation baseline | 19.1005 | 15.883 | Kaggle submission ref 53875498 |
 | 2026-07-14 | audit | Re-evaluated competition choice | - | rank 4041 / 4882 | Keep ROGII; require a top-50% checkpoint by 2026-07-21 |
+| 2026-07-15 | beam ablation | Seven constrained beam variants and ensembles | 15.7747 | not submitted | Only 0.85% better than flat; insufficient evidence to submit |
+| 2026-07-15 | v002 | Deterministic surface/trajectory particle-filter ensemble | 13.3166 | 12.070 | Rank 3188 / 4930; submission ref 54702522 |

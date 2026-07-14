@@ -18,6 +18,9 @@ data/raw/**
 data/interim/**
 data/processed/**
 models/**
+outputs/submissions/*.csv
+reports/*_debug.*
+reports/*_100.*
 *.pkl
 *.joblib
 *.pt
@@ -37,4 +40,3 @@ models/**
 .DS_Store
 Thumbs.db
 .vscode/
-

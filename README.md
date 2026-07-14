@@ -20,19 +20,20 @@ By September 2026, this project should show:
 - Kaggle CLI: installed as a Python module (`python -m kaggle`)
 - Kaggle authentication: configured and verified
 - Selected competition: ROGII Wellbore Geology Prediction
-- First public score: 15.883, rank 4041 / 4882 on 2026-07-14
-- Immediate target: score <= 9.605 (top 50% threshold on 2026-07-14)
-- Baseline stack available now: `pandas`, `numpy`, `scikit-learn`, `matplotlib`, `seaborn`, `jupyterlab`
-- Advanced stack to install later if needed: `xgboost`, `lightgbm`, `catboost`, `optuna`, `shap`, `plotly`
+- v001 interpolation baseline: Public LB 15.883, rank 4041 / 4882
+- v002 deterministic particle-filter ensemble: Public LB 12.070, rank 3188 / 4930 on 2026-07-15
+- v002 local full-well RMSE: 13.3166 over 3,783,989 hidden-interval rows from all 773 training wells
+- Immediate target: score <= 9.567 (top 50% threshold on 2026-07-15)
+- Installed modeling stack: `xgboost`, `lightgbm`, `catboost`, `numba`, `optuna`, `shap`, `plotly`, and the core scientific Python stack
 
 ## Recommended Workflow
 
-1. Rebuild validation to mimic missing `TVT_input` intervals at well level.
-2. Add geometry, Gamma Ray, and typewell-alignment features.
-3. Compare reproducible tabular and signal-alignment baselines.
-4. Submit only changes supported by cross-validation.
-5. Record every meaningful experiment in `reports/experiments.md`.
-6. Freeze the competition solution after the 2026-08-05 deadline and package the repository for applications.
+1. Validate on the real hidden `TVT_input` intervals of all training wells.
+2. Compare flat, constrained beam-search, and physics-informed particle-filter signals.
+3. Analyze per-well failures before adding grouped residual learning and spatial features.
+4. Submit only changes supported by full-well validation.
+5. Record every meaningful experiment and public-method source.
+6. Freeze the solution after the 2026-08-05 deadline and package the repository for applications.
 
 ## Repository Layout
 
@@ -42,7 +43,8 @@ By September 2026, this project should show:
 |-- COMPETITION.md                 # Current competition profile and results
 |-- data/                          # Raw/interim/processed data; ignored by Git
 |-- docs/                          # Strategy, audit, and CV packaging
-|-- kaggle_kernel/                 # Notebooks-only competition entry point
+|-- kaggle_kernel/                 # v001 notebooks-only baseline
+|-- kaggle_kernel_particle/        # v002 self-contained particle-filter kernel
 |-- models/                        # Local model artifacts; ignored by Git
 |-- outputs/                       # Submissions and public artifacts
 |-- reports/                       # Environment and experiment reports
@@ -69,11 +71,12 @@ For the selected ROGII competition:
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts/download_rogii.ps1
 powershell -ExecutionPolicy Bypass -File scripts/run_rogii_baseline.ps1
-powershell -ExecutionPolicy Bypass -File scripts/push_rogii_kernel.ps1
+powershell -ExecutionPolicy Bypass -File scripts/run_rogii_alignment.ps1 -Mode validate
+powershell -ExecutionPolicy Bypass -File scripts/push_rogii_particle_kernel.ps1
 ```
 
 ROGII is a notebooks-only competition, so the Kaggle submission must be produced by a Kaggle Notebook. The local CSV is used for validation and format checks; the actual competition submission should come from the pushed kernel output named `submission.csv`.
 
 ## Notes
 
-This project intentionally starts with a robust tabular baseline because it is fast, auditable, and easy to explain. If the selected competition is image, NLP, audio, or time-series heavy, add a task-specific pipeline under `src/kaggle_portfolio/` and keep the same documentation and experiment discipline.
+Beam search and particle filtering are established methods derived from clearly cited public ROGII references; they are not claimed as novel algorithms. The portfolio contribution is the reproducible implementation, full-well validation, deterministic kernel packaging, ablation evidence, and subsequent error-driven modeling work.

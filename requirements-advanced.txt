@@ -1,5 +1,6 @@
 kaggle
 xgboost
+numba
 lightgbm
 catboost
 optuna
@@ -10,4 +11,3 @@ typer
 polars
 duckdb
 pyarrow
-

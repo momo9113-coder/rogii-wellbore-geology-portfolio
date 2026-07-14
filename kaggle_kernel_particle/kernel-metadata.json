@@ -1,0 +1,15 @@
+{
+  "id": "momo9113/rogii-deterministic-particle-filter-v002",
+  "title": "ROGII Deterministic Particle Filter v002",
+  "code_file": "kernel.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [
+    "rogii-wellbore-geology-prediction"
+  ],
+  "kernel_sources": []
+}
