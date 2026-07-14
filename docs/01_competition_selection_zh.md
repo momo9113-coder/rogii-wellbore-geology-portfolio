@@ -1,6 +1,6 @@
 # Kaggle 赛题选择评分表
 
-由于当前机器还没有配置 Kaggle API token，暂时不能通过官方 API 拉取可报名比赛列表。配置 token 后，优先选择仍在开放、截止时间适合 2026 年 9 月申请材料节奏的比赛。
+> 历史选赛模板。Kaggle 认证现已配置，主赛题为 ROGII；当前判断以 `docs/07_competition_reaudit_2026-07-14_zh.md` 为准。
 
 ## 选择标准
 
@@ -62,13 +62,10 @@
 
 ## 立即执行的选赛动作
 
-1. 登录 Kaggle，进入 Account 页面，创建 API token。
-2. 将 `kaggle.json` 放到 `%USERPROFILE%\.kaggle\kaggle.json`。
-3. 安装 Kaggle CLI：`python -m pip install kaggle`。
-4. 运行：`kaggle competitions list`。
-5. 或运行：`python scripts/list_competitions.py --limit 50`，把结果保存到 `reports/kaggle_competitions.csv`。
-6. 按本文件评分，选择 3 个候选赛题。
-7. 把最终选择填入根目录 `COMPETITION.md`。
+1. 运行 `python -m kaggle competitions list --csv --sort-by recentlyCreated` 刷新赛题列表。
+2. 或运行 `python scripts/list_competitions.py --limit 50`，把结果保存到 `reports/kaggle_competitions.csv`。
+3. 若需要重新选赛，按本文件评分并把结论写入独立的 dated audit 文档。
+4. 当前比赛档案见根目录 `COMPETITION.md`。
 
 ## 赛题确认前不要做的事
 

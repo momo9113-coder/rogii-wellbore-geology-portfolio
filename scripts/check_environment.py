@@ -11,7 +11,7 @@ from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
 
-TOOLS = ["python", "py", "pip", "git", "kaggle", "conda", "uv", "nvidia-smi", "code"]
+TOOLS = ["python", "py", "pip", "git", "gh", "kaggle", "conda", "uv", "nvidia-smi", "code"]
 PACKAGES = [
     "numpy",
     "pandas",
@@ -68,7 +68,11 @@ def package_version(package: str) -> str | None:
 
 def main() -> int:
     user_home = Path.home()
-    kaggle_token = user_home / ".kaggle" / "kaggle.json"
+    kaggle_config_dir = user_home / ".kaggle"
+    kaggle_auth_files = [
+        kaggle_config_dir / "kaggle.json",
+        kaggle_config_dir / "access_token",
+    ]
 
     report = {
         "platform": platform.platform(),
@@ -76,7 +80,7 @@ def main() -> int:
         "python_executable": sys.executable,
         "tools": {tool: shutil.which(tool) for tool in TOOLS},
         "packages": {package: package_version(package) for package in PACKAGES},
-        "kaggle_token_exists": kaggle_token.exists(),
+        "kaggle_auth_configured": any(path.exists() for path in kaggle_auth_files),
     }
 
     gpu_info = run_command(

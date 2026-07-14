@@ -1,5 +1,7 @@
 # 赛题选择报告
 
+> 这是 2026-06-20 的初次选赛记录。2026-07-14 的复审结论见 `docs/07_competition_reaudit_2026-07-14_zh.md`。
+
 当前日期：2026-06-20  
 目标：服务 2026 年 9 月理工科港硕申请，形成可展示的 Kaggle + GitHub 项目。
 
@@ -39,20 +41,9 @@ ROGII 是 Featured 赛题，奖金 50,000 USD，截止时间为 2026-08-05 23:59
 | ARC Prize 2026 | 2026-11 | Featured / AGI Reasoning | 含金量高，前沿 | 周期过长，不适合 9 月前稳定产出 | 暂不选 |
 | Getting Started 系列 | 2030 | 入门练习 | 容易完成 | 含金量不足，竞争力弱 | 仅用于练手 |
 
-## 当前阻塞
+## 阻塞状态
 
-Kaggle CLI 已经认证成功，也可以读取比赛列表和公开页面。但下载 ROGII 数据时返回 403。原因很可能是账号还没有在网页上点击 Join Competition / Accept Rules。
-
-需要在浏览器打开：
-
-https://www.kaggle.com/competitions/rogii-wellbore-geology-prediction
-
-然后点击加入比赛并接受规则。完成后，本项目可以继续执行：
-
-```powershell
-cd C:\Users\w\Desktop\kaggle
-powershell -ExecutionPolicy Bypass -File scripts/download_rogii.ps1
-```
+早期的 403 已解决：账号已加入比赛，数据已下载，Kaggle Notebook kernel 已运行，首次正式提交已完成。当前主要问题是模型分数，而不是环境或权限。
 
 ## 首周工作计划
 
@@ -87,4 +78,3 @@ powershell -ExecutionPolicy Bypass -File scripts/download_rogii.ps1
 - 生成第一版 Kaggle submission；
 - 更新 README、实验表和 CV 草稿；
 - 提交 Git 版本。
-

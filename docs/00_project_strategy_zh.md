@@ -1,5 +1,7 @@
 # Kaggle 参赛与 GitHub 项目总策略
 
+> 历史初版规划。当前执行状态和止损线以 `docs/05_next_actions_zh.md` 与 `docs/07_competition_reaudit_2026-07-14_zh.md` 为准。
+
 当前日期：2026-06-20  
 目标：在 2026 年 9 月申请理工科港硕前，形成一个能写进 CV、能放进 GitHub、能在面试中讲清楚的 Kaggle 项目。
 
@@ -133,4 +135,3 @@
 目标表达不是“参加 Kaggle 比赛”，而是：
 
 > Built a reproducible machine learning pipeline for a real-world Kaggle competition, including validation design, feature engineering, model comparison, error analysis, and leaderboard submission; packaged the project as a clean GitHub portfolio for graduate application review.
-

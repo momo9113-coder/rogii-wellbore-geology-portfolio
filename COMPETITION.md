@@ -13,7 +13,7 @@ Selected on: 2026-06-20
 - Evaluation metric: RMSE
 - Target column: `tvt`
 - Submission format: `id,tvt`
-- Status: selected as primary competition; data download pending Kaggle rules acceptance
+- Status: active; rules accepted, data downloaded, baseline submitted
 
 ## Fit For MSc Application
 
@@ -39,7 +39,11 @@ Selected on: 2026-06-20
   - Start with `TVT_input` interpolation and nearby trajectory/log features.
   - Add well-level grouped validation.
   - Progress to gradient boosting once data structure is inspected.
-- Expected first deliverable date: as soon as Kaggle rules are accepted and data can be downloaded.
+- First deliverable completed: 2026-06-20.
+- Current public score: 15.883.
+- Current public rank: 4041 / 4882 as of 2026-07-14.
+- Near-term target: score <= 9.605 (top 50% threshold as of 2026-07-14).
+- Stretch target: score <= 7.568 (top 30% threshold as of 2026-07-14).
 
 ## Improvement Log
 
@@ -47,3 +51,5 @@ Selected on: 2026-06-20
 | --- | --- | --- | --- | --- | --- |
 | 2026-06-20 | v0 | Project scaffold | - | - | Waiting for Kaggle API token and competition choice |
 | 2026-06-20 | v1 | Selected ROGII as primary competition | - | - | Data download blocked until competition rules are accepted on Kaggle |
+| 2026-06-20 | v2 | `TVT_input` interpolation baseline | 19.1005 | 15.883 | Kaggle submission ref 53875498 |
+| 2026-07-14 | audit | Re-evaluated competition choice | - | rank 4041 / 4882 | Keep ROGII; require a top-50% checkpoint by 2026-07-21 |

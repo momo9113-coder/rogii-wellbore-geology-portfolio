@@ -1,31 +1,36 @@
 # 下一步动作
 
-## 你需要提供或完成
+更新时间：2026-07-14
 
-1. 登录 Kaggle。
-2. 在 Account 页面创建 API token。
-3. 将下载的 `kaggle.json` 放到：
+## 2026-07-14 至 2026-07-16
 
-```text
-C:\Users\w\.kaggle\kaggle.json
-```
+- 重做井级验证，使遮盖区间更接近比赛测试模式；
+- 复现一个公开的强表格 baseline；
+- 建立每口井 RMSE 和异常井报告；
+- 确认 CV 与当前 Public LB 的方向一致。
 
-4. 告诉我你倾向的申请方向：
-   - AI / Computer Science
-   - Data Science / Analytics
-   - Financial Technology
-   - Industrial Engineering / Operations Research
-   - Electrical / Mechanical / Civil 等传统工科
+## 2026-07-17 至 2026-07-21
 
-## 我可以继续执行
+- 加入 `MD/X/Y/Z/GR/TVT_input` 差分、滚动和边界距离特征；
+- 加入 typewell GR 对齐或相似度特征；
+- 生成 v002 提交；
+- Go/No-Go 门槛：Public LB <= 9.605，或可信 CV <= 9.5。
 
-Kaggle token 配好后，我可以继续帮你：
+## 2026-07-22 至 2026-07-27
 
-- 拉取当前可报名比赛列表；
-- 按评分表筛选 3-5 个候选赛题；
-- 下载数据；
-- 跑 baseline；
-- 创建第一版 submission；
-- 初始化 GitHub 远程仓库说明；
-- 继续做特征工程和模型提升。
+- 比较 CatBoost/LightGBM/XGBoost 与非表格信号对齐方法；
+- 做误差分群和坏井分析；
+- 目标 Public LB <= 7.568，约为 2026-07-14 的前 30% 门槛。
 
+## 2026-07-28 至 2026-08-05
+
+- 冻结验证方案；
+- 只提交有 CV 支持的改动；
+- 保留最终两个候选提交；
+- 开始整理英文 README、图表和复现说明。
+
+## 2026-08-06 至 2026-08-20
+
+- 发布 application-ready GitHub 版本；
+- 写 CV bullet 和 2 分钟英文项目介绍；
+- 准备验证设计、失败实验和物理合理性的面试问答。

@@ -1,22 +1,24 @@
 # 执行清单
 
+> 当前状态：环境、Kaggle 认证、主赛题、数据下载、baseline 和首次提交已经完成。后续执行以 `docs/05_next_actions_zh.md` 为准。
+
 ## A. 环境与账号
 
-- [ ] 配置 Kaggle API token；
-- [ ] 安装 `kaggle` CLI；
+- [x] 配置 Kaggle 认证；
+- [x] 安装 `kaggle` CLI；
 - [ ] 确认 GitHub 仓库已创建；
-- [ ] 确认本地 Git 用户名和邮箱；
-- [ ] 运行 `python scripts/check_environment.py`；
-- [ ] 将环境报告提交到 Git。
+- [x] 确认本地 Git 用户名和邮箱；
+- [x] 运行 `python scripts/check_environment.py`；
+- [x] 将环境报告提交到 Git。
 
 ## B. 选赛
 
 - [ ] 列出 3-5 个候选赛题；
 - [ ] 使用 `docs/01_competition_selection_zh.md` 打分；
-- [ ] 选出主赛题和备用赛题；
-- [ ] 填写 `COMPETITION.md`；
-- [ ] 阅读比赛规则，确认允许代码公开；
-- [ ] 确认截止时间、提交次数、评价指标。
+- [x] 选出主赛题和备用赛题；
+- [x] 填写 `COMPETITION.md`；
+- [x] 阅读比赛规则，确认允许代码公开；
+- [x] 确认截止时间、提交次数、评价指标。
 
 ## C. 数据理解
 
@@ -62,4 +64,3 @@
 - [ ] 写 2 分钟英文 pitch；
 - [ ] 准备交叉验证、指标、特征工程、失败实验的解释；
 - [ ] 准备“为什么这个项目适合目标专业”的回答。
-

@@ -7,6 +7,7 @@
     "py": "C:\\Users\\w\\AppData\\Local\\Microsoft\\WindowsApps\\py.EXE",
     "pip": "C:\\Users\\w\\AppData\\Local\\Python\\bin\\pip.EXE",
     "git": "C:\\Program Files\\Git\\cmd\\git.EXE",
+    "gh": null,
     "kaggle": null,
     "conda": null,
     "uv": null,
@@ -34,6 +35,6 @@
     "shap": null,
     "plotly": null
   },
-  "kaggle_token_exists": false,
+  "kaggle_auth_configured": true,
   "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU, 592.01, 8151 MiB"
 }

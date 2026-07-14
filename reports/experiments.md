@@ -58,4 +58,23 @@ Submission note:
 - Added a Kaggle script kernel under `kaggle_kernel/` to generate `/kaggle/working/submission.csv`.
 - Kaggle kernel v3 completed successfully.
 - Official submission reference: `53875498`.
-- Initial status after submission: pending.
+- Final status: complete.
+- Public score: 15.883.
+- Public rank on 2026-07-14: 4041 / 4882.
+
+## 2026-07-14 - Competition Direction Re-audit
+
+Decision: keep ROGII as the primary Kaggle project.
+
+Evidence:
+
+- The competition is Featured and presents a real engineering/signal-alignment problem.
+- The project already has authenticated data access, local data, a working Kaggle kernel, and one scored submission.
+- Current thresholds are 9.605 for top 50%, 7.568 for top 30%, and 7.243 for top 20%.
+- Public discussions indicate that both tabular models and non-tabular alignment methods can reach scores near 7, so material improvement is feasible within the remaining time.
+- Replacing the project with a Playground competition would improve short-term ranking odds but weaken differentiation for an engineering MSc portfolio.
+
+Risk control:
+
+- By 2026-07-21, require either a credible CV <= 9.5 or Public LB <= 9.605.
+- If that checkpoint fails, stop leaderboard chasing and package ROGII as a rigorous engineering case study rather than starting another large competition.

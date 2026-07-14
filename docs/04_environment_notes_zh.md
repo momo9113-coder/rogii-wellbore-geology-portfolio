@@ -1,6 +1,6 @@
 # 本机环境检查记录
 
-检查时间：2026-06-20
+检查时间：2026-07-14
 
 ## 已发现工具
 
@@ -10,6 +10,8 @@
 | pip | 已安装 |
 | Git | 2.54.0.windows.1 |
 | Kaggle CLI | 已安装，可通过 `python -m kaggle` 使用 |
+| Kaggle 认证 | 已配置并验证 |
+| GitHub CLI `gh` | 未发现 |
 | Conda | 未发现 |
 | uv | 未发现 |
 | VS Code `code` 命令 | 未发现 |
@@ -31,7 +33,6 @@
 
 ## 当前缺口
 
-- Kaggle token 未配置；
 - PyTorch 是 CPU 版，暂不能直接使用本机 GPU 训练深度学习模型；
 - `xgboost`、`lightgbm`、`catboost`、`optuna`、`shap` 等竞赛常用库未安装；
 - 只有 Python 3.14，部分机器学习包可能仍对 Python 3.12/3.13 支持更稳。
