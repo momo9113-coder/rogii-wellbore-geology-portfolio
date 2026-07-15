@@ -13,7 +13,7 @@ Selected on: 2026-06-20
 - Evaluation metric: RMSE
 - Target column: `tvt`
 - Submission format: `id,tvt`
-- Status: active; rules accepted, data downloaded, v001 through v004 evaluated
+- Status: active; rules accepted, data downloaded, v001 through v005 evaluated
 
 ## Fit For MSc Application
 
@@ -40,9 +40,9 @@ Selected on: 2026-06-20
   - Add well-level grouped validation.
   - Progress to gradient boosting once data structure is inspected.
 - First deliverable completed: 2026-06-20.
-- Current public score: 11.539.
-- Current public rank: 3105 / 4937 as of 2026-07-15.
-- Near-term target: score <= 9.566 (top 50% threshold as of 2026-07-15).
+- Current public score: 10.375.
+- Current public rank: 2903 / 4941 as of 2026-07-15.
+- Near-term target: score <= 9.567 (top 50% threshold as of 2026-07-15).
 - Stretch target: score <= 7.552 (top 30% threshold as of 2026-07-15).
 
 ## Improvement Log
@@ -59,3 +59,4 @@ Selected on: 2026-06-20
 | 2026-07-15 | overlap audit | Formation contact without fallback | overlap-only 0.0069 | no score | Hidden notebook rerun had different wells and failed; submission ref 54706668 |
 | 2026-07-15 | v003b | Matched contact override with particle fallback | - | 12.070 | Same as v002, confirming hidden scoring used fallback; submission ref 54706935 |
 | 2026-07-15 | v004 | Likelihood-ranked 8-seed particle paths with regularized convex blend | 12.8408 fixed / 12.9485 nested OOF | 11.539 | New best; rank 3105 / 4937; submission ref 54710525 |
+| 2026-07-15 | v005 | Dense cross-well formation surfaces blended with v004 | 11.5177 fixed / 11.5993 OOF / 11.7181 holdout | 10.375 | New best; rank 2903 / 4941; submission ref 54714127 |

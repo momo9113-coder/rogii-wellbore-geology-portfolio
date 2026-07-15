@@ -192,3 +192,41 @@ Official outcome:
 - Kaggle's output had identical IDs and differed from the local output by at most `7.28e-12` due to floating-point environment details.
 
 Decision: promote v004 as the best competition model. The gain is smaller than the local fixed-blend estimate but transfers in the correct direction, unlike the v003 row-level residual model. The next round should seek a new candidate family rather than retune these blend weights.
+
+## 2026-07-15 - v005 Dense Cross-Well Formation Blend
+
+The fifth round added a genuinely different error source: geological formation surfaces inferred from neighboring training wells. Validation excludes every target well's own formation samples, matching inference on unseen hidden wells.
+
+Method audit on a fixed discovery subset of 194 evenly spaced wells:
+
+- A one-point-per-well local plane model remained weak: best standalone RMSE 24.68 and spatial-only blend 14.52.
+- Sampling 60 trajectory points per training well materially improved spatial diversity.
+- The best standalone dense candidate was still weak at 16.59, but a dense-only convex blend reached 12.06, indicating useful error cancellation.
+- Four spatial candidates were frozen before the holdout run: EGFDL with k=10/20/40 and ASTNL with k=40, using full- or late-prefix offsets.
+- With `lambda=0.3` shrinkage toward v004, discovery-subset five-fold OOF improved from 12.283 to 11.380.
+
+Pre-registered validation on the other 579 wells:
+
+- v004: 13.0211 RMSE.
+- Frozen discovery weights: 11.7181 RMSE, a 1.3030 reduction.
+
+Full 773-well results over 3,783,989 hidden-interval rows:
+
+- v004 fixed blend: 12.8408 RMSE.
+- v005 fixed blend: 11.5177 RMSE, a 10.30% improvement.
+- Five-fold OOF: 11.5993 RMSE; every fold improved over v004.
+- Final weight: 78.93% v004 and 21.07% dense formation candidates.
+- Refitted and frozen deployment weights are identical at stored precision.
+- Local module and generated single-file kernel produced identical submissions with SHA-256 `C5FE8FFFAD28474331B2C41F53556DBA987A69C507B9080AECEFA79921DD3AA9`.
+- Kaggle output preserved every ID and differed from local predictions by at most `7.28e-12`.
+
+Official outcome:
+
+- Kaggle kernel: `momo9113/rogii-dense-spatial-particle-blend-v005`, version 1.
+- Submission reference: `54714127`.
+- Public LB RMSE: 10.375, improving v004 by 1.164 RMSE or 10.09%.
+- Rank after scoring: 2903 / 4941 (top 58.8%).
+- Top-50% threshold at the same snapshot: 9.567, leaving a 0.808 RMSE gap.
+- The public improvement closely matched the 10.30% full-well local improvement.
+
+Decision: promote v005 as the best competition model. The pre-registered holdout and leaderboard agree that cross-well formation evidence adds a transferable signal rather than merely improving in-sample blending.

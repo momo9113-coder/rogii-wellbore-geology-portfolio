@@ -22,5 +22,8 @@ Sources consulted on 2026-07-15:
 - Parthenos, `9.251 ROGII-Wellbore Geology Prediction: DWT-based`
   - https://www.kaggle.com/code/nihilisticneuralnet/9-251-rogii-wellbore-geology-prediction-dwt-based
   - Audited as a dynamic-time-warping and stacked-model reference. Its artifact-dependent tabular stack and unstable standalone surface projection were not adopted in v004.
+- Konbu17, `ROGII plane fit formation top knn`
+  - https://www.kaggle.com/code/konbu17/rogii-plane-fit-formation-top-knn
+  - Reference for transferring formation surfaces from neighboring training wells. v005 uses a separate dense-sampling KNN implementation, excludes the target well during validation, and confirms the blend on a pre-registered 579-well holdout.
 
 The implementation in `src/kaggle_portfolio/rogii_alignment.py` is maintained in this repository, uses fixed seeds for reproducibility, and is validated locally on all available training wells. Beam search and particle filtering are established methods and are not represented as novel algorithms. Project-specific implementation choices, validation analysis, error segmentation, and model selection are documented in `reports/experiments.md`.

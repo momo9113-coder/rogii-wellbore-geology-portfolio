@@ -1,0 +1,76 @@
+{
+  "method": "cross-well dense formation-surface interpolation blended with v004",
+  "source_note": "Dense formation-surface transfer follows a public ROGII spatial-method family; target-well samples are excluded during validation, and candidate selection is confirmed on a pre-registered 579-well holdout.",
+  "data_dir": "C:\\Users\\w\\Desktop\\kaggle\\data\\raw\\rogii-wellbore-geology-prediction",
+  "wells": 773,
+  "rows": 3783989,
+  "elapsed_seconds": 481.9509947299957,
+  "samples_per_training_well": 60,
+  "method_rmse": {
+    "v004_robust_blend": 12.840755224041432,
+    "dense10_EGFDL_late": 19.288429306329128,
+    "dense20_EGFDL_late": 19.181470568095868,
+    "dense40_ASTNL_full": 23.50447424699922,
+    "dense40_EGFDL_late": 19.56168482973045,
+    "v005_spatial_blend": 11.517705068717138
+  },
+  "relative_improvement_vs_v004": 0.10303522902197992,
+  "weight_audit": {
+    "penalty": 0.3,
+    "discovery_rule": "sorted well index modulo 4 equals 0",
+    "discovery_wells": 194,
+    "holdout_wells": 579,
+    "holdout_v004_rmse": 13.02110033602395,
+    "holdout_v005_rmse": 11.718052463640571,
+    "discovery_weights": {
+      "v004_robust_blend": 0.7624980729123305,
+      "dense10_EGFDL_late": 0.07172912108942373,
+      "dense20_EGFDL_late": 0.0668682026037813,
+      "dense40_ASTNL_full": 0.07741803770057647,
+      "dense40_EGFDL_late": 0.021486565693887932
+    },
+    "outer_folds": [
+      {
+        "fold": 0,
+        "v005_rmse": 10.785703672591398,
+        "v004_rmse": 12.33151500701739
+      },
+      {
+        "fold": 1,
+        "v005_rmse": 11.430239503777086,
+        "v004_rmse": 12.306318340071526
+      },
+      {
+        "fold": 2,
+        "v005_rmse": 11.448579958435555,
+        "v004_rmse": 13.080397521085336
+      },
+      {
+        "fold": 3,
+        "v005_rmse": 12.818299796792173,
+        "v004_rmse": 14.288749463208866
+      },
+      {
+        "fold": 4,
+        "v005_rmse": 11.441119385253751,
+        "v004_rmse": 12.099376432921792
+      }
+    ],
+    "oof_rmse": 11.599271735798284,
+    "fitted_weights": {
+      "v004_robust_blend": 0.7892568554825253,
+      "dense10_EGFDL_late": 0.08328138616385486,
+      "dense20_EGFDL_late": 0.07310461802798637,
+      "dense40_ASTNL_full": 0.017674234004392626,
+      "dense40_EGFDL_late": 0.03668290632124088
+    },
+    "fixed_weights": {
+      "v004_robust_blend": 0.7892568554825253,
+      "dense10_EGFDL_late": 0.08328138616385486,
+      "dense20_EGFDL_late": 0.07310461802798637,
+      "dense40_ASTNL_full": 0.017674234004392626,
+      "dense40_EGFDL_late": 0.03668290632124088
+    },
+    "max_fixed_weight_difference": 0.0
+  }
+}
