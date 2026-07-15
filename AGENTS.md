@@ -21,10 +21,14 @@ This repository is the Kaggle portfolio project. Do not turn it into a general p
 - Metric: RMSE, lower is better
 - Submission mode: Kaggle Notebook only
 - Baseline kernel: `momo9113/rogii-tvt-input-interpolation-baseline`
-- Current kernel: `momo9113/rogii-deterministic-particle-filter-v002`, version 1
+- Best kernel: `momo9113/rogii-deterministic-particle-filter-v002`, version 1
+- Evaluated v003 kernel: `momo9113/rogii-grouped-xgboost-residual-v003`, version 1
+- Overlap audit kernel: `momo9113/rogii-formation-contact-overlap-v003`, version 2
 - First submission ref: `53875498`
 - Current submission ref: `54702522`
 - Score/rank on 2026-07-15: 12.070, rank 3188 / 4930
+- v003 XGBoost ref `54705694` scored 12.506 and was rejected.
+- v003b fallback ref `54706935` scored 12.070, identical to v002.
 - Near-term target: <= 9.567 (top 50% threshold on 2026-07-15)
 - Git branch: `master`
 - Git remote: not configured as of 2026-07-14
@@ -33,7 +37,8 @@ This repository is the Kaggle portfolio project. Do not turn it into a general p
 
 - Run Kaggle as `python -m kaggle`; `kaggle.exe` is not on PATH.
 - Python: 3.14.3
-- Core and modeling packages installed: numpy, pandas, scikit-learn, scipy, matplotlib, seaborn, JupyterLab, Numba, XGBoost, LightGBM, CatBoost, Optuna, SHAP, Plotly
+- Confirmed modeling packages: NumPy, pandas, SciPy, Numba 0.66.0, and XGBoost 3.3.0.
+- LightGBM, CatBoost, Optuna, SHAP, and Plotly are not currently installed in the active Python 3.14 environment.
 - XGBoost has a CUDA 12.9 build; verify actual GPU execution per pipeline.
 - GPU: RTX 5060 Laptop GPU, 8 GB
 - Installed PyTorch is CPU-only; do not assume CUDA works.
@@ -54,10 +59,11 @@ cd C:\Users\w\Desktop\kaggle
 python scripts/check_environment.py
 python -m kaggle competitions submissions -c rogii-wellbore-geology-prediction
 python src/kaggle_portfolio/rogii_alignment.py --mode validate
+python src/kaggle_portfolio/rogii_residual.py --mode validate
 python -m kaggle kernels status momo9113/rogii-deterministic-particle-filter-v002
 git status --short
 ```
 
 ## Working Rule
 
-Prioritize validation quality, per-well error analysis, and reproducibility over submission volume. The next technical milestone is a leakage-aware grouped residual model or spatial formation feature pipeline that can credibly approach RMSE 9.5. Record each material experiment in `reports/experiments.md` and commit coherent milestones only.
+Prioritize validation quality, per-well error analysis, and reproducibility over submission volume. v003 showed that a 3.4% grouped-OOF gain can regress on the hidden leaderboard distribution. The next milestone must improve robustness to well-distribution shift rather than add more row-level booster capacity. Record each material experiment in `reports/experiments.md` and commit coherent milestones only.

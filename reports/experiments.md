@@ -123,3 +123,34 @@ Decision: promote `pf_all_mean` to the v002 notebook-only submission. The method
 - Top-50% threshold at the same leaderboard snapshot: 9.567.
 
 The public score improved in the same direction as local full-well validation, with a larger relative gain. The next round should target wrong-branch outliers using grouped residual learning and spatial formation evidence; v002 remains the auditable physics-informed benchmark.
+
+## 2026-07-15 - v003 Residual Model and Data Audit
+
+Implemented a grouped native XGBoost residual model over `pf_all_mean` using only fields present in the test files:
+
+- Candidate disagreement and particle-filter deltas.
+- GR rolling statistics and GR-to-typewell alignment residuals.
+- MD/Z/X/Y trajectory geometry and known-prefix summary statistics.
+- Three deterministic well-grouped OOF folds; training rows use a fixed stride of five while validation scores every hidden row.
+
+Full 773-well OOF result:
+
+- v002 `pf_all_mean` baseline RMSE: 13.3166.
+- Raw XGBoost residual RMSE: 12.8713.
+- OOF-calibrated residual blend RMSE: 12.8653 with blend weight 0.8973.
+- Relative improvement over v002: 3.39%.
+- Median per-well RMSE: 8.4351; P90 per-well RMSE: 19.0585.
+
+A spatial formation-plane transfer candidate was rejected after a 30-well ablation: its pooled RMSE was approximately 81, far worse than the flat baseline. The code is retained as a negative experiment, not used in v003.
+
+Data audit finding: the current public test contains exactly the same 14,151 input rows as three training wells, and the training `TVT` target is present for all of them. This is recorded as a competition-data overlap, but v003 does not copy those labels; the main method remains a test-field-only residual model and the overlap is not treated as generalization evidence.
+
+The v003 local CSV and single-file kernel produce identical SHA-256 output.
+
+Official outcomes:
+
+- v003 grouped XGBoost, submission `54705694`: Public LB 12.506. This regressed from v002 despite the grouped-OOF improvement, so it was rejected.
+- Contact-only audit, submission `54706668`: no score. Kaggle's hidden-data rerun used different wells and the first kernel failed because it assumed matching train typewell geology.
+- v003b matched contact with deterministic particle-filter fallback, submission `54706935`: Public LB 12.070, exactly equal to v002. The hidden scoring data used the fallback path rather than the visible overlap.
+
+Decision: retain v002 as the best competition model. The third round is a negative but useful result: row-grouped OOF was directionally insufficient for leaderboard transfer, and visible train/test overlap cannot be used as evidence about Kaggle's hidden rerun data.

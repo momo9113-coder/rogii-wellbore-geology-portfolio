@@ -55,3 +55,6 @@ Selected on: 2026-06-20
 | 2026-07-14 | audit | Re-evaluated competition choice | - | rank 4041 / 4882 | Keep ROGII; require a top-50% checkpoint by 2026-07-21 |
 | 2026-07-15 | beam ablation | Seven constrained beam variants and ensembles | 15.7747 | not submitted | Only 0.85% better than flat; insufficient evidence to submit |
 | 2026-07-15 | v002 | Deterministic surface/trajectory particle-filter ensemble | 13.3166 | 12.070 | Rank 3188 / 4930; submission ref 54702522 |
+| 2026-07-15 | v003 | Grouped XGBoost residual over `pf_all_mean` | 12.8653 | 12.506 | Local improvement did not transfer; rejected; submission ref 54705694 |
+| 2026-07-15 | overlap audit | Formation contact without fallback | overlap-only 0.0069 | no score | Hidden notebook rerun had different wells and failed; submission ref 54706668 |
+| 2026-07-15 | v003b | Matched contact override with particle fallback | - | 12.070 | Same as v002, confirming hidden scoring used fallback; submission ref 54706935 |

@@ -1,0 +1,15 @@
+{
+  "id": "momo9113/rogii-grouped-xgboost-residual-v003",
+  "title": "ROGII Grouped XGBoost Residual v003",
+  "code_file": "kernel.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [
+    "rogii-wellbore-geology-prediction"
+  ],
+  "kernel_sources": []
+}

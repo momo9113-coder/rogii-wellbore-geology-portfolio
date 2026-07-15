@@ -12,7 +12,7 @@ Sources consulted on 2026-07-15:
   - Reference for residual learning, test-available features, and GroupKFold by well.
 - Bernardus, `ROGII LB7295 Public Rebuild`
   - https://www.kaggle.com/code/bernubritz/rogii-lb7295-public-rebuild
-  - Used only to understand the current public benchmark complexity and external-artifact dependencies.
+  - Reference for the formation-contact overlap audit and for understanding the current public benchmark complexity and external-artifact dependencies.
 - ROGII public discussion, `Score Without Tabular Models`
   - https://www.kaggle.com/competitions/rogii-wellbore-geology-prediction/discussion/717573
   - Evidence that non-tabular alignment methods can be competitive.

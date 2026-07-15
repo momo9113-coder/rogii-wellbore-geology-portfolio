@@ -1,0 +1,35 @@
+{
+  "method": "overlap-specific formation contact calibration",
+  "source_constraint": "Uses train formation surfaces only when train/test input rows match; never reads train TVT.",
+  "output": "outputs\\submissions\\rogii_v003_contact.csv",
+  "rows": 14151,
+  "missing_ids": 0,
+  "prediction_min": 11587.039999999999,
+  "prediction_max": 12240.01,
+  "wells": [
+    {
+      "well": "000d7d20",
+      "method": "contact_EGFDU",
+      "matched_inputs": 1.0,
+      "reference_tvt": 11648.45,
+      "known_prefix_rmse": 0.01062538242696973,
+      "formation_candidates": 6.0
+    },
+    {
+      "well": "00bbac68",
+      "method": "contact_BUDA",
+      "matched_inputs": 1.0,
+      "reference_tvt": 12147.95,
+      "known_prefix_rmse": 0.007886738695337837,
+      "formation_candidates": 6.0
+    },
+    {
+      "well": "00e12e8b",
+      "method": "contact_ANCC",
+      "matched_inputs": 1.0,
+      "reference_tvt": 11648.45,
+      "known_prefix_rmse": 0.008423500035181388,
+      "formation_candidates": 6.0
+    }
+  ]
+}

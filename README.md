@@ -23,8 +23,10 @@ By September 2026, this project should show:
 - v001 interpolation baseline: Public LB 15.883, rank 4041 / 4882
 - v002 deterministic particle-filter ensemble: Public LB 12.070, rank 3188 / 4930 on 2026-07-15
 - v002 local full-well RMSE: 13.3166 over 3,783,989 hidden-interval rows from all 773 training wells
+- v003 grouped XGBoost residual: local OOF 12.8653 but Public LB 12.506; rejected after transfer regression
+- v003b matched-contact override with particle fallback: Public LB 12.070; confirms hidden scoring wells do not share the visible overlap
 - Immediate target: score <= 9.567 (top 50% threshold on 2026-07-15)
-- Installed modeling stack: `xgboost`, `lightgbm`, `catboost`, `numba`, `optuna`, `shap`, `plotly`, and the core scientific Python stack
+- Confirmed advanced stack: CUDA-enabled `xgboost 3.3.0` and `numba 0.66.0`; LightGBM, CatBoost, Optuna, SHAP, and Plotly are not currently installed
 
 ## Recommended Workflow
 
@@ -45,6 +47,8 @@ By September 2026, this project should show:
 |-- docs/                          # Strategy, audit, and CV packaging
 |-- kaggle_kernel/                 # v001 notebooks-only baseline
 |-- kaggle_kernel_particle/        # v002 self-contained particle-filter kernel
+|-- kaggle_kernel_residual/        # v003 grouped XGBoost kernel
+|-- kaggle_kernel_contact/         # overlap audit with particle fallback
 |-- models/                        # Local model artifacts; ignored by Git
 |-- outputs/                       # Submissions and public artifacts
 |-- reports/                       # Environment and experiment reports
@@ -72,6 +76,7 @@ For the selected ROGII competition:
 powershell -ExecutionPolicy Bypass -File scripts/download_rogii.ps1
 powershell -ExecutionPolicy Bypass -File scripts/run_rogii_baseline.ps1
 powershell -ExecutionPolicy Bypass -File scripts/run_rogii_alignment.ps1 -Mode validate
+powershell -ExecutionPolicy Bypass -File scripts/run_rogii_residual.ps1 -Mode validate
 powershell -ExecutionPolicy Bypass -File scripts/push_rogii_particle_kernel.ps1
 ```
 
