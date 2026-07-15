@@ -1,0 +1,119 @@
+{
+  "method": "likelihood-ranked multi-seed particle filter with regularized convex blend",
+  "source_note": "Likelihood-ranked multi-seed filtering follows a public ROGII method family; the reduced-compute implementation, nested validation, shrinkage, and fixed blend selection are independently audited in this repository.",
+  "data_dir": "C:\\Users\\w\\Desktop\\kaggle\\data\\raw\\rogii-wellbore-geology-prediction",
+  "wells": 773,
+  "rows": 3783989,
+  "elapsed_seconds": 400.2168731689453,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "particles_per_seed": 128,
+  "method_rmse": {
+    "flat": 15.909852870734554,
+    "beam_vloose": 17.23084513902275,
+    "beam_stiff": 15.942230670944978,
+    "pf_surface_tight": 15.185801472085723,
+    "pf_surface_wide": 15.933081806281116,
+    "pf_tvt": 15.957571491204407,
+    "pf_all_mean": 13.316557420109094,
+    "multi_mean": 14.3114688827284,
+    "multi_top1": 14.87370829514055,
+    "multi_top2": 13.988384012648883,
+    "multi_top4": 13.936833615255255,
+    "multi_lik3": 14.816501373387144,
+    "multi_lik5": 14.772099437041918,
+    "multi_lik8": 14.712892644817384,
+    "multi_lik12": 14.646277434627473,
+    "v004_robust_blend": 12.840755224041432
+  },
+  "relative_improvement_vs_v002": 0.03573012010965848,
+  "weight_audit": {
+    "fold_assignment": "sorted well index modulo 5",
+    "penalty_grid": [
+      0.0,
+      0.001,
+      0.003,
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0,
+      3.0,
+      10.0
+    ],
+    "outer_folds": [
+      {
+        "fold": 0,
+        "penalty": 0.1,
+        "rmse": 12.373681468764486,
+        "v002_rmse": 12.850287207591682
+      },
+      {
+        "fold": 1,
+        "penalty": 0.03,
+        "rmse": 12.423043236387787,
+        "v002_rmse": 12.663645240884913
+      },
+      {
+        "fold": 2,
+        "penalty": 0.1,
+        "rmse": 13.120212858033119,
+        "v002_rmse": 13.67228219170839
+      },
+      {
+        "fold": 3,
+        "penalty": 0.1,
+        "rmse": 14.422766812124038,
+        "v002_rmse": 14.667429985417717
+      },
+      {
+        "fold": 4,
+        "penalty": 0.0,
+        "rmse": 12.309167893048686,
+        "v002_rmse": 12.64639964577117
+      }
+    ],
+    "nested_oof_rmse": 12.94849395781669,
+    "selected_penalties": [
+      0.1,
+      0.03,
+      0.1,
+      0.1,
+      0.0
+    ],
+    "deployment_penalty": 0.1,
+    "fitted_weights": {
+      "flat": 0.05018204233866834,
+      "beam_vloose": 0.04878495860034684,
+      "beam_stiff": 0.019187037522178874,
+      "pf_surface_tight": 0.22477617036346662,
+      "pf_surface_wide": 0.13782621421525934,
+      "pf_tvt": 0.24850176199385962,
+      "multi_mean": 0.0,
+      "multi_top1": 0.10131751878173469,
+      "multi_top2": 0.13937402755466866,
+      "multi_top4": 0.03005026862981708
+    },
+    "fixed_weights": {
+      "flat": 0.050182,
+      "beam_vloose": 0.048785,
+      "beam_stiff": 0.019187,
+      "pf_surface_tight": 0.224776,
+      "pf_surface_wide": 0.137826,
+      "pf_tvt": 0.248502,
+      "multi_mean": 0.0,
+      "multi_top1": 0.101318,
+      "multi_top2": 0.139374,
+      "multi_top4": 0.03005
+    },
+    "max_fixed_weight_difference": 4.812182653191055e-07
+  }
+}

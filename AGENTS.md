@@ -21,17 +21,19 @@ This repository is the Kaggle portfolio project. Do not turn it into a general p
 - Metric: RMSE, lower is better
 - Submission mode: Kaggle Notebook only
 - Baseline kernel: `momo9113/rogii-tvt-input-interpolation-baseline`
-- Best kernel: `momo9113/rogii-deterministic-particle-filter-v002`, version 1
+- Physics benchmark kernel: `momo9113/rogii-deterministic-particle-filter-v002`, version 1
 - Evaluated v003 kernel: `momo9113/rogii-grouped-xgboost-residual-v003`, version 1
 - Overlap audit kernel: `momo9113/rogii-formation-contact-overlap-v003`, version 2
+- Best kernel: `momo9113/rogii-multi-seed-particle-blend-v004`, version 1
 - First submission ref: `53875498`
-- Current submission ref: `54702522`
-- Score/rank on 2026-07-15: 12.070, rank 3188 / 4930
+- Current submission ref: `54710525`
+- Score/rank on 2026-07-15: 11.539, rank 3105 / 4937
 - v003 XGBoost ref `54705694` scored 12.506 and was rejected.
 - v003b fallback ref `54706935` scored 12.070, identical to v002.
-- Near-term target: <= 9.567 (top 50% threshold on 2026-07-15)
-- Git branch: `master`
-- Git remote: not configured as of 2026-07-14
+- v004 fixed local RMSE is 12.8408; nested well-level OOF is 12.9485; Public LB is 11.539.
+- Near-term target: <= 9.566 (top 50% threshold on 2026-07-15)
+- Git branch: `main`
+- Git remote: `https://github.com/momo9113-coder/rogii-wellbore-geology-portfolio.git`
 
 ## Local Tooling
 
@@ -60,10 +62,11 @@ python scripts/check_environment.py
 python -m kaggle competitions submissions -c rogii-wellbore-geology-prediction
 python src/kaggle_portfolio/rogii_alignment.py --mode validate
 python src/kaggle_portfolio/rogii_residual.py --mode validate
+python src/kaggle_portfolio/rogii_multiseed.py --mode validate
 python -m kaggle kernels status momo9113/rogii-deterministic-particle-filter-v002
 git status --short
 ```
 
 ## Working Rule
 
-Prioritize validation quality, per-well error analysis, and reproducibility over submission volume. v003 showed that a 3.4% grouped-OOF gain can regress on the hidden leaderboard distribution. The next milestone must improve robustness to well-distribution shift rather than add more row-level booster capacity. Record each material experiment in `reports/experiments.md` and commit coherent milestones only.
+Prioritize validation quality, per-well error analysis, and reproducibility over submission volume. v003 showed that a 3.4% grouped-OOF gain can regress on the hidden leaderboard distribution. v004 therefore uses only within-well physics candidates, nested well-level validation, and shrinkage toward the v002 blend. Record each material experiment in `reports/experiments.md` and commit coherent milestones only.

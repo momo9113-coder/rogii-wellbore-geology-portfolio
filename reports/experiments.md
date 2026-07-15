@@ -154,3 +154,41 @@ Official outcomes:
 - v003b matched contact with deterministic particle-filter fallback, submission `54706935`: Public LB 12.070, exactly equal to v002. The hidden scoring data used the fallback path rather than the visible overlap.
 
 Decision: retain v002 as the best competition model. The third round is a negative but useful result: row-grouped OOF was directionally insufficient for leaderboard transfer, and visible train/test overlap cannot be used as evidence about Kaggle's hidden rerun data.
+
+## 2026-07-15 - v004 Robust Multi-Seed Particle Blend
+
+The fourth round explicitly targeted well-distribution shift rather than adding another row-level booster.
+
+Rejected diagnostics:
+
+- Public length/trajectory bins selected `pf_all_mean` in every one of six bins; no gain over v002.
+- A 256-row visible-prefix self-verification gate worsened full-well RMSE from 13.3166 to 14.1974 despite an apparent gain on the first 150 wells.
+- Standalone `TVT + Z` surface extrapolation was unstable: the constant-surface candidate scored 107.49 and higher-order polynomial projections were substantially worse.
+
+Promoted method:
+
+- Run eight deterministic 128-particle wide-surface filters with seeds 0 through 7.
+- Rank seed paths by cumulative GR observation likelihood and retain top-1, top-2, and top-4 ensemble signals.
+- Blend these with flat, two beam paths, and the three v002 particle trajectories.
+- Fit nonnegative weights with a penalty toward the v002 equal-particle solution.
+- Select the penalty through nested five-fold well-level validation; the median selected penalty is 0.1.
+
+Full 773-well results over 3,783,989 hidden-interval rows:
+
+- v002 `pf_all_mean`: 13.3166 RMSE.
+- v004 fixed robust blend: 12.8408 RMSE, a 3.57% improvement.
+- Nested well-level OOF: 12.9485 RMSE.
+- Every outer fold improved over its corresponding v002 fold.
+- The maximum difference between refitted and frozen deployment weights is `4.8e-7`.
+- Local module and generated single-file kernel produced identical 14,151-row submissions with SHA-256 `24A68C2B4451EFEDA3C60059C603418181F1A5C410C9EAAD0E8CE194C2182AEA`.
+
+Official outcome:
+
+- Kaggle kernel: `momo9113/rogii-multi-seed-particle-blend-v004`, version 1.
+- Submission reference: `54710525`.
+- Public LB RMSE: 11.539, improving v002 by 0.531 RMSE or 4.40%.
+- Rank after scoring: 3105 / 4937 (top 62.9%).
+- Top-50% threshold at the same snapshot: 9.566.
+- Kaggle's output had identical IDs and differed from the local output by at most `7.28e-12` due to floating-point environment details.
+
+Decision: promote v004 as the best competition model. The gain is smaller than the local fixed-blend estimate but transfers in the correct direction, unlike the v003 row-level residual model. The next round should seek a new candidate family rather than retune these blend weights.

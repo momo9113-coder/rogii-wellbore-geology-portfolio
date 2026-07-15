@@ -25,7 +25,9 @@ By September 2026, this project should show:
 - v002 local full-well RMSE: 13.3166 over 3,783,989 hidden-interval rows from all 773 training wells
 - v003 grouped XGBoost residual: local OOF 12.8653 but Public LB 12.506; rejected after transfer regression
 - v003b matched-contact override with particle fallback: Public LB 12.070; confirms hidden scoring wells do not share the visible overlap
-- Immediate target: score <= 9.567 (top 50% threshold on 2026-07-15)
+- v004 regularized multi-seed particle blend: fixed local RMSE 12.8408, nested well-level OOF 12.9485, and Public LB 11.539
+- Current rank: 3105 / 4937 (top 62.9%) on 2026-07-15
+- Immediate target: score <= 9.566 (top 50% threshold on 2026-07-15)
 - Confirmed advanced stack: CUDA-enabled `xgboost 3.3.0` and `numba 0.66.0`; LightGBM, CatBoost, Optuna, SHAP, and Plotly are not currently installed
 
 ## Recommended Workflow
@@ -49,6 +51,7 @@ By September 2026, this project should show:
 |-- kaggle_kernel_particle/        # v002 self-contained particle-filter kernel
 |-- kaggle_kernel_residual/        # v003 grouped XGBoost kernel
 |-- kaggle_kernel_contact/         # overlap audit with particle fallback
+|-- kaggle_kernel_multiseed/       # v004 deterministic multi-seed inference kernel
 |-- models/                        # Local model artifacts; ignored by Git
 |-- outputs/                       # Submissions and public artifacts
 |-- reports/                       # Environment and experiment reports
@@ -77,6 +80,7 @@ powershell -ExecutionPolicy Bypass -File scripts/download_rogii.ps1
 powershell -ExecutionPolicy Bypass -File scripts/run_rogii_baseline.ps1
 powershell -ExecutionPolicy Bypass -File scripts/run_rogii_alignment.ps1 -Mode validate
 powershell -ExecutionPolicy Bypass -File scripts/run_rogii_residual.ps1 -Mode validate
+powershell -ExecutionPolicy Bypass -File scripts/run_rogii_multiseed.ps1 -Mode validate
 powershell -ExecutionPolicy Bypass -File scripts/push_rogii_particle_kernel.ps1
 ```
 

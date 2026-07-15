@@ -7,6 +7,9 @@ Sources consulted on 2026-07-15:
 - Mahdi Ravaghi, `Wellbore Geology Prediction | LightGBM`
   - https://www.kaggle.com/code/ravaghi/wellbore-geology-prediction-lightgbm
   - Reference for the constrained GR-to-typewell beam-search family, the surface-state and trajectory-state particle-filter families, and well-grouped validation design.
+- Mahdi Ravaghi, `Wellbore Geology Prediction | Ridge`
+  - https://www.kaggle.com/code/ravaghi/wellbore-geology-prediction-ridge
+  - Reference for likelihood-ranked multi-seed surface filters. The v004 implementation independently reduces the compute budget to eight fixed seeds, adds nested well-level validation, and regularizes the convex weights toward the v002 equal-particle blend.
 - Chris Deotte, `XGB Starter - [CV 15]`
   - https://www.kaggle.com/code/cdeotte/xgb-starter-cv-15
   - Reference for residual learning, test-available features, and GroupKFold by well.
@@ -16,5 +19,8 @@ Sources consulted on 2026-07-15:
 - ROGII public discussion, `Score Without Tabular Models`
   - https://www.kaggle.com/competitions/rogii-wellbore-geology-prediction/discussion/717573
   - Evidence that non-tabular alignment methods can be competitive.
+- Parthenos, `9.251 ROGII-Wellbore Geology Prediction: DWT-based`
+  - https://www.kaggle.com/code/nihilisticneuralnet/9-251-rogii-wellbore-geology-prediction-dwt-based
+  - Audited as a dynamic-time-warping and stacked-model reference. Its artifact-dependent tabular stack and unstable standalone surface projection were not adopted in v004.
 
 The implementation in `src/kaggle_portfolio/rogii_alignment.py` is maintained in this repository, uses fixed seeds for reproducibility, and is validated locally on all available training wells. Beam search and particle filtering are established methods and are not represented as novel algorithms. Project-specific implementation choices, validation analysis, error segmentation, and model selection are documented in `reports/experiments.md`.
