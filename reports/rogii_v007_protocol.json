@@ -1,0 +1,62 @@
+{
+  "version": "v007",
+  "created_date": "2026-07-16",
+  "objective": "Add a distinct well-balanced spatial surface signal without retuning the opened v006 holdout or gate.",
+  "baseline": {
+    "method": "v006_reliability_gate",
+    "full_fit_rmse": 10.814717220258435,
+    "locked_five_fold_oof_rmse": 10.883391129798442,
+    "public_lb_rmse": 9.927
+  },
+  "partition": {
+    "confirmation_rule": "big-endian uint64(SHA256('v007-confirm:' + well_id)[:8]) modulo 5 equals 0",
+    "development_rule": "all remaining wells",
+    "confirmation_fraction_expected": 0.2,
+    "development_wells": 596,
+    "confirmation_wells": 177,
+    "confirmation_manifest_sha256": "5c7db23890788e9f20f9c567579e9aeea441c49b67b48868547c687079521d06",
+    "development_inner_fold_rule": "big-endian uint64(SHA256('v007-fold:' + well_id)[:8]) modulo 5",
+    "development_inner_fold_sizes": [131, 105, 113, 111, 136],
+    "old_v006_holdout_used_for_selection": false
+  },
+  "candidate_family": {
+    "name": "well-balanced dense formation KNN",
+    "samples_per_training_well": 60,
+    "maximum_samples_per_source_well_per_query": 1,
+    "tree_fetch_samples": 640,
+    "unique_neighbor_counts": [8, 16, 32],
+    "candidates": [
+      "balanced8_EGFDL_late",
+      "balanced16_EGFDL_late",
+      "balanced32_ASTNL_full",
+      "balanced32_EGFDL_late"
+    ],
+    "blend_basis": [
+      "v006_reliability_gate",
+      "balanced8_EGFDL_late",
+      "balanced16_EGFDL_late",
+      "balanced32_ASTNL_full",
+      "balanced32_EGFDL_late"
+    ],
+    "weight_constraints": "nonnegative weights summing to one",
+    "regularization_target": "100% v006",
+    "regularization_penalties": [0.1, 0.3, 1.0, 3.0, 10.0]
+  },
+  "selection": {
+    "development_only": true,
+    "rule": "Choose the lowest development five-fold OOF RMSE among penalties that are non-worse than v006 on every fold.",
+    "confirmation_opened_once_after_freeze": true,
+    "no_post_confirmation_tuning": true
+  },
+  "promotion": {
+    "minimum_confirmation_improvement_rmse": 0.35,
+    "minimum_locked_full_oof_improvement_rmse": 0.35,
+    "every_locked_full_oof_fold_non_worse_than_v006": true,
+    "public_submission_only_if_all_checks_pass": true
+  },
+  "leakage_controls": {
+    "target_well_formation_samples_excluded": true,
+    "gate_and_candidate_features_use_only_visible_tvt_input": true,
+    "confirmation_targets_not_read_during_selection": true
+  }
+}
