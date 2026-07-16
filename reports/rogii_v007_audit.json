@@ -1,6 +1,10 @@
 {
+  "hash_policy": {
+    "json": "SHA-256 after CRLF-to-LF normalization",
+    "binary_cache": "SHA-256 over raw bytes"
+  },
   "protocol_sha256": "3060b656961922b9435a2df9e6acabf3f54755cc0759b82057024b9aebcd2b92",
-  "frozen_development_sha256": "d81deee0899604eb81eab6a0a6ab22a5f65fab4c940bbe2a1c98a417707bba8c",
+  "frozen_development_sha256": "1b96912078395a75883edd66007bbaaf3b0d8af2a6f107efc5848daf41805238",
   "development_cache_sha256": "39a0f7e8d8f13cae51cddc2f4b9606970b8b9017f9890850ee5bbe0f5418dc12",
   "confirmation_cache_sha256": "f14623cf1fc8272711e0ca2c8c6d82ff82e7f5ca7609bd96a953aaac1e8ac55a",
   "hyperparameters_changed_after_confirmation": false,

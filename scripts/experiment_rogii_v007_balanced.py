@@ -93,6 +93,10 @@ def parse_args() -> argparse.Namespace:
 
 
 def sha256_file(path: Path) -> str:
+    if path.suffix.lower() == ".json":
+        # Keep frozen protocol hashes stable across Git LF/CRLF checkouts.
+        content = path.read_bytes().replace(b"\r\n", b"\n")
+        return hashlib.sha256(content).hexdigest()
     digest = hashlib.sha256()
     with path.open("rb") as handle:
         for chunk in iter(lambda: handle.read(1024 * 1024), b""):
@@ -646,8 +650,12 @@ def audit_confirmation(
         }
 
     report = {
+        "hash_policy": {
+            "json": "SHA-256 after CRLF-to-LF normalization",
+            "binary_cache": "SHA-256 over raw bytes",
+        },
         "protocol_sha256": sha256_file(PROTOCOL_PATH),
-        "frozen_development_sha256": hashlib.sha256(frozen_bytes).hexdigest(),
+        "frozen_development_sha256": sha256_file(frozen_path),
         "development_cache_sha256": sha256_file(development_path),
         "confirmation_cache_sha256": sha256_file(confirmation_path),
         "hyperparameters_changed_after_confirmation": False,

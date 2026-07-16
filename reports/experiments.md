@@ -306,7 +306,7 @@ Development-only selection:
 - Five-fold OOF improved from 11.11444 for fixed v006 to 11.07956, a reduction of only 0.03488 RMSE.
 - Penalty `3.0` was selected because all five development folds were non-worse than v006.
 - The frozen blend retained 98.47% weight on v006; each new candidate received less than 0.7%, already indicating weak incremental signal.
-- The frozen report SHA-256 was `D81DEEE0899604EB81EAB6A0A6AB22A5F65FAB4C940BBE2A1C98A417707BBA8C`.
+- The frozen report's original Windows-byte SHA-256 was `D81DEEE0899604EB81EAB6A0A6AB22A5F65FAB4C940BBE2A1C98A417707BBA8C`; its line-ending-neutral JSON SHA-256 is `1B96912078395A75883EDD66007BBAAF3B0D8AF2A6F107EFC5848DAF41805238`. Both identify the same frozen JSON content.
 
 One-shot audit:
 
@@ -315,5 +315,6 @@ One-shot audit:
 - Because v006 had already been refit on all 773 training wells before v007 was designed, this audit estimates the incremental value of the newly frozen blend weights; it is not a fresh untouched estimate of v006's absolute generalization.
 - The confirmation and full-OOF magnitude checks failed, while the fold-stability check passed.
 - The audit records `promoted: false`, no post-audit full weights, and no post-confirmation tuning.
+- A post-audit portability check found that Git CRLF conversion could change raw JSON byte hashes across checkouts. JSON hashes now normalize CRLF to LF, while NPZ cache hashes remain raw-byte hashes; this does not alter the protocol, weights, predictions, or promotion decision.
 
 Decision: reject v007 for deployment. No Kaggle Kernel or leaderboard submission will be created. The balanced-neighbor construction is directionally useful but largely redundant with v006, and its one-shot confirmed incremental gain is far below the amount needed to close the 0.394 Public LB gap to the top-50% threshold. v006 remains the final competition model; the negative result is retained as evidence of pre-registration, leakage control, and disciplined stopping under diminishing returns.
