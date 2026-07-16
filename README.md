@@ -28,8 +28,9 @@ By September 2026, this project should show:
 - v004 regularized multi-seed particle blend: fixed local RMSE 12.8408, nested well-level OOF 12.9485, and Public LB 11.539
 - v005 dense cross-well formation blend: fixed local RMSE 11.5177, five-fold OOF 11.5993, 579-well holdout 11.7181, and Public LB 10.375
 - v006 reliability-gated spatial blend: fixed local RMSE 10.8147, locked five-fold OOF 10.8834, frozen 579-well holdout 11.1830, and Public LB 9.927
+- v007 well-balanced spatial neighbors: pre-registered negative result; confirmation gain 0.0674 and full blend-OOF gain 0.0480 versus required 0.35; not submitted
 - Current rank: 2739 / 4986 (top 54.9%) on 2026-07-16
-- Immediate target: score <= 9.533 (top 50% threshold on 2026-07-16)
+- Modeling decision: retain v006 as the final competition model and finish the application-ready reproducibility package
 - Confirmed advanced stack: CUDA-enabled `xgboost 3.3.0` and `numba 0.66.0`; LightGBM, CatBoost, Optuna, SHAP, and Plotly are not currently installed
 
 ![ROGII v006 results](reports/figures/rogii_v006_results.png)
@@ -103,6 +104,17 @@ python scripts/experiment_rogii_v006_features.py --partition holdout --output da
 python scripts/experiment_rogii_v006_holdout.py
 python scripts/plot_rogii_results.py
 ```
+
+The pre-registered v007 negative experiment can be reproduced with:
+
+```powershell
+python scripts/experiment_rogii_v007_balanced.py --mode cache --partition development
+python scripts/experiment_rogii_v007_balanced.py --mode select
+python scripts/experiment_rogii_v007_balanced.py --mode cache --partition confirmation
+python scripts/experiment_rogii_v007_balanced.py --mode audit
+```
+
+The v007 selection workflow must not read the confirmation partition until `--mode select` has frozen the development-only weights. v007 failed its predeclared effect-size thresholds, so it has no deployment Kernel or Kaggle submission.
 
 ROGII is a notebooks-only competition, so the Kaggle submission must be produced by a Kaggle Notebook. The local CSV is used for validation and format checks; the actual competition submission should come from the pushed kernel output named `submission.csv`.
 

@@ -288,3 +288,32 @@ Official submission:
 - Top-50% threshold at the same snapshot: 9.533, leaving a 0.394 RMSE gap and 246 ranks.
 
 Decision: promote v006 as the new best competition model. The public gain is smaller than the full-fit local estimate but closely matches the frozen holdout direction and magnitude. Further work should add a distinct candidate signal or improve spatial-surface composition rather than retune the now-open gate protocol.
+
+## 2026-07-16 - v007 Well-Balanced Spatial Neighbor Audit
+
+The seventh and final modeling round tested whether dense spatial candidates were being dominated by repeated samples from the same nearby well. For each query point, the new KNN retained at most one nearest formation sample per source well before selecting 8, 16, or 32 unique neighboring wells. The v006 predictor remained fixed and received a regularized convex blend with four predeclared balanced-neighbor candidates.
+
+Pre-registered protocol:
+
+- The protocol was committed before development selection with SHA-256 `3060B656961922B9435A2DF9E6ACABF3F54755CC0759B82057024B9AEBCD2B92`.
+- A deterministic SHA-256 rule assigned 596 wells to development and 177 wells to a one-shot confirmation partition; the previous v006 holdout was not reused for selection.
+- Candidate definitions, 60 samples per training well, a 640-sample tree fetch, penalties `0.1/0.3/1/3/10`, and the three promotion checks were frozen in advance.
+- Promotion required at least 0.35 RMSE improvement on both the confirmation partition and locked full-data blend OOF, with no full-data fold worse than v006.
+- The v007 selection workflow did not read confirmation targets; confirmation metrics were computed once after the development choice and weights were frozen, and no hyperparameter changed afterward.
+
+Development-only selection:
+
+- Five-fold OOF improved from 11.11444 for fixed v006 to 11.07956, a reduction of only 0.03488 RMSE.
+- Penalty `3.0` was selected because all five development folds were non-worse than v006.
+- The frozen blend retained 98.47% weight on v006; each new candidate received less than 0.7%, already indicating weak incremental signal.
+- The frozen report SHA-256 was `D81DEEE0899604EB81EAB6A0A6AB22A5F65FAB4C940BBE2A1C98A417707BBA8C`.
+
+One-shot audit:
+
+- On 177 confirmation wells, RMSE moved from 9.71382 to 9.64638, improving by 0.06744 rather than the required 0.35.
+- Locked five-fold blend OOF over all 773 wells moved from 10.81472 to 10.76672, improving by 0.04799; every fold was non-worse than fixed v006.
+- Because v006 had already been refit on all 773 training wells before v007 was designed, this audit estimates the incremental value of the newly frozen blend weights; it is not a fresh untouched estimate of v006's absolute generalization.
+- The confirmation and full-OOF magnitude checks failed, while the fold-stability check passed.
+- The audit records `promoted: false`, no post-audit full weights, and no post-confirmation tuning.
+
+Decision: reject v007 for deployment. No Kaggle Kernel or leaderboard submission will be created. The balanced-neighbor construction is directionally useful but largely redundant with v006, and its one-shot confirmed incremental gain is far below the amount needed to close the 0.394 Public LB gap to the top-50% threshold. v006 remains the final competition model; the negative result is retained as evidence of pre-registration, leakage control, and disciplined stopping under diminishing returns.
