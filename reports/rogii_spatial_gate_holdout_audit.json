@@ -1,0 +1,125 @@
+{
+  "protocol": {
+    "frozen_gate_sha256": "9346f2e24fbf0767b423c47ffc65a0b76a86c75afda3e71080e23bad30fc8a5d",
+    "discovery_wells": 194,
+    "external_holdout_wells": 579,
+    "holdout_rule": "sorted well index modulo 4 does not equal 0",
+    "hyperparameters_changed_after_holdout": false
+  },
+  "external_holdout": {
+    "v004_rmse": 13.021100336023952,
+    "v005_fixed_rmse": 11.692286974474943,
+    "v006_frozen_rmse": 11.183044660529138,
+    "improvement_vs_v005": 0.5092423139458049,
+    "alpha": {
+      "min": 0.0,
+      "mean": 1.2733058578080287,
+      "max": 1.5,
+      "clipped_low_count": 34,
+      "clipped_high_count": 398
+    }
+  },
+  "locked_full_five_fold_oof": {
+    "v005_oof_rmse": 11.51770506871724,
+    "v006_oof_rmse": 10.883391129798442,
+    "oof_improvement": 0.6343139389187975,
+    "every_fold_non_worse": true,
+    "folds": [
+      {
+        "fold": 0,
+        "v005_rmse": 10.717515599861002,
+        "v006_rmse": 10.270826832474663,
+        "improvement": 0.44668876738633934,
+        "non_worse": true
+      },
+      {
+        "fold": 1,
+        "v005_rmse": 11.410527053776667,
+        "v006_rmse": 10.75598474783755,
+        "improvement": 0.6545423059391169,
+        "non_worse": true
+      },
+      {
+        "fold": 2,
+        "v005_rmse": 11.342585815085092,
+        "v006_rmse": 10.795484274550166,
+        "improvement": 0.5471015405349267,
+        "non_worse": true
+      },
+      {
+        "fold": 3,
+        "v005_rmse": 12.712245577326398,
+        "v006_rmse": 12.01732549263309,
+        "improvement": 0.6949200846933081,
+        "non_worse": true
+      },
+      {
+        "fold": 4,
+        "v005_rmse": 11.333552007513187,
+        "v006_rmse": 10.511258945118463,
+        "improvement": 0.8222930623947242,
+        "non_worse": true
+      }
+    ],
+    "alpha_min": 0.0,
+    "alpha_mean": 1.4088812788908596,
+    "alpha_max": 1.5,
+    "alpha_clipped_low_count": 4,
+    "alpha_clipped_high_count": 580
+  },
+  "promotion_thresholds": {
+    "minimum_holdout_improvement": 0.4,
+    "maximum_full_oof_rmse": 11.2
+  },
+  "promotion_checks": {
+    "holdout_improvement_at_least_0_4": true,
+    "full_five_fold_oof_at_most_11_2": true,
+    "every_full_oof_fold_non_worse_than_v005": true
+  },
+  "promoted": true,
+  "post_audit_full_fit_model": {
+    "family": "hybrid",
+    "feature_names": [
+      "pseudo_alpha",
+      "pseudo_log_rmse_ratio",
+      "prefix_log_scale",
+      "evaluation_log_neighbor_distance",
+      "evaluation_log_spatial_disagreement"
+    ],
+    "penalty": 0.3,
+    "alpha_bounds": [
+      0.0,
+      1.5
+    ],
+    "coefficients": [
+      1.79454807196045,
+      0.05159036225167593,
+      0.008189708837257047,
+      -0.2091221585695501,
+      -0.1477518863943174,
+      -0.23064689014970585
+    ],
+    "medians": [
+      1.7220827869730186,
+      -0.148698319958891,
+      2.0505924412976966,
+      0.013666357456420461,
+      1.4775241943820492
+    ],
+    "means": [
+      1.2086678751646582,
+      -0.0874184861481298,
+      2.087812837696181,
+      0.01722417414983571,
+      1.5594907514660903
+    ],
+    "scales": [
+      0.8625696755614685,
+      0.43230036495899243,
+      0.5642735027741705,
+      0.012994580559986604,
+      0.5808021078742832
+    ]
+  },
+  "post_audit_full_fit_rmse": 10.814717220258581
+}

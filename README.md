@@ -27,9 +27,12 @@ By September 2026, this project should show:
 - v003b matched-contact override with particle fallback: Public LB 12.070; confirms hidden scoring wells do not share the visible overlap
 - v004 regularized multi-seed particle blend: fixed local RMSE 12.8408, nested well-level OOF 12.9485, and Public LB 11.539
 - v005 dense cross-well formation blend: fixed local RMSE 11.5177, five-fold OOF 11.5993, 579-well holdout 11.7181, and Public LB 10.375
-- Current rank: 2903 / 4941 (top 58.8%) on 2026-07-15
-- Immediate target: score <= 9.567 (top 50% threshold on 2026-07-15)
+- v006 reliability-gated spatial blend: fixed local RMSE 10.8147, locked five-fold OOF 10.8834, frozen 579-well holdout 11.1830, and Public LB 9.927
+- Current rank: 2739 / 4986 (top 54.9%) on 2026-07-16
+- Immediate target: score <= 9.533 (top 50% threshold on 2026-07-16)
 - Confirmed advanced stack: CUDA-enabled `xgboost 3.3.0` and `numba 0.66.0`; LightGBM, CatBoost, Optuna, SHAP, and Plotly are not currently installed
+
+![ROGII v006 results](reports/figures/rogii_v006_results.png)
 
 ## Recommended Workflow
 
@@ -54,6 +57,7 @@ By September 2026, this project should show:
 |-- kaggle_kernel_contact/         # overlap audit with particle fallback
 |-- kaggle_kernel_multiseed/       # v004 deterministic multi-seed inference kernel
 |-- kaggle_kernel_spatial/         # v005 dense cross-well formation kernel
+|-- kaggle_kernel_spatial_gate/    # v006 reliability-gated spatial kernel
 |-- models/                        # Local model artifacts; ignored by Git
 |-- outputs/                       # Submissions and public artifacts
 |-- reports/                       # Environment and experiment reports
@@ -84,7 +88,20 @@ powershell -ExecutionPolicy Bypass -File scripts/run_rogii_alignment.ps1 -Mode v
 powershell -ExecutionPolicy Bypass -File scripts/run_rogii_residual.ps1 -Mode validate
 powershell -ExecutionPolicy Bypass -File scripts/run_rogii_multiseed.ps1 -Mode validate
 powershell -ExecutionPolicy Bypass -File scripts/run_rogii_spatial_blend.ps1 -Mode validate
+powershell -ExecutionPolicy Bypass -File scripts/run_rogii_spatial_gate.ps1 -Mode validate
 powershell -ExecutionPolicy Bypass -File scripts/push_rogii_particle_kernel.ps1
+powershell -ExecutionPolicy Bypass -File scripts/push_rogii_spatial_gate_kernel.ps1
+```
+
+The leakage-controlled v006 selection protocol can be rebuilt from raw data with:
+
+```powershell
+python scripts/build_rogii_v005_gram_cache.py
+python scripts/experiment_rogii_v006_features.py --partition discovery
+python scripts/experiment_rogii_v006_discovery.py
+python scripts/experiment_rogii_v006_features.py --partition holdout --output data/interim/rogii_v006_holdout_features.csv
+python scripts/experiment_rogii_v006_holdout.py
+python scripts/plot_rogii_results.py
 ```
 
 ROGII is a notebooks-only competition, so the Kaggle submission must be produced by a Kaggle Notebook. The local CSV is used for validation and format checks; the actual competition submission should come from the pushed kernel output named `submission.csv`.

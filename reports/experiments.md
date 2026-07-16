@@ -230,3 +230,61 @@ Official outcome:
 - The public improvement closely matched the 10.30% full-well local improvement.
 
 Decision: promote v005 as the best competition model. The pre-registered holdout and leaderboard agree that cross-well formation evidence adds a transferable signal rather than merely improving in-sample blending.
+
+## 2026-07-16 - v006 Reliability-Gated Spatial Blend
+
+The sixth round targeted the remaining failure mode in v005: one global spatial weight is applied even when cross-well formation evidence is weak or locally inconsistent. The new predictor keeps the v004 and v005 trajectories fixed and learns only one well-level gate:
+
+`prediction = v004 + alpha * (v005 - v004)`, with `alpha` clipped to `[0.0, 1.5]`.
+
+Leakage-controlled protocol:
+
+- The original sorted-well discovery split remained frozen: indices divisible by four form 194 discovery wells, and the other 579 wells form an external holdout.
+- Full `TVT` is overwritten with missing values before feature generation; gate features use only `TVT_input`, trajectory fields, and training-well formation surfaces.
+- The target well is excluded from every spatial-neighbor query.
+- A 60/40 split inside the observed prefix simulates tail prediction and provides target-safe pseudo-validation features.
+- Four low-capacity ridge-gate families and seven predeclared penalties were compared only on discovery wells.
+- The selected hybrid gate uses five well-level features: pseudo-optimal alpha, pseudo RMSE ratio, prefix spatial residual scale, k=20 neighbor distance, and spatial-candidate disagreement.
+- The frozen model uses `lambda=0.3`; no feature, threshold, or penalty changed after the external holdout was opened.
+
+Discovery results:
+
+- v005 fixed RMSE: 10.9763.
+- Frozen gate five-fold OOF: 10.5478, improving by 0.4285 RMSE.
+- Every discovery fold improved over fixed v005.
+- A clipped per-well oracle reached 9.6242, confirming meaningful headroom for well-level gating.
+
+One-shot external holdout on 579 wells:
+
+- v004: 13.0211 RMSE.
+- Public v005 fixed weights: 11.6923 RMSE.
+- Frozen discovery-only v006 gate: 11.1830 RMSE.
+- External improvement over v005: 0.5092 RMSE, exceeding the pre-registered 0.4 promotion threshold.
+- The frozen gate file SHA-256 was `9346F2E24FBF0767B423C47FFC65A0B76A86C75AFDA3E71080E23BAD30FC8A5D` before and after the holdout run.
+
+Locked full five-fold OOF after the holdout decision:
+
+- v005: 11.5177 RMSE.
+- v006: 10.8834 RMSE, improving by 0.6343.
+- All five folds improved, and v006 passed the pre-registered `<= 11.2` OOF threshold.
+
+Final full-data fit over 3,783,989 hidden-interval rows:
+
+- v004: 12.8408 RMSE.
+- v005: 11.5177 RMSE.
+- v006: 10.8147 RMSE, a further 0.7030 reduction from v005.
+- Mean fitted gate alpha: 1.4112; 589 wells reached the upper bound and four reached the lower bound. Most wells benefit from stronger spatial correction, while the reliability features suppress a small set of risky wells.
+- v006 improved 507 of 773 wells (65.6%); median per-well RMSE fell from 7.0175 to 6.8147 and P90 fell from 16.2515 to 15.1493 versus v005.
+- All four wells gated back to `alpha=0` improved, with a median per-well reduction of 10.36 RMSE, showing that the reliability fallback catches rare but severe spatial failures.
+- Formal source and generated single-file Kernel produced byte-identical local submissions with SHA-256 `078E601B8F86EE3FE95761B17EA7C398F8323388731F7722020D1B55AD624CEA`.
+- Kaggle output preserved every ID, contained no non-finite predictions, and differed from local predictions by at most `9.09e-12`.
+
+Official submission:
+
+- Kaggle kernel: `momo9113/rogii-reliability-gated-spatial-blend-v006`, version 1.
+- Submission reference: `54751434`.
+- Public LB RMSE: 9.927, improving v005 by 0.448 RMSE or 4.32%.
+- Rank after scoring: 2739 / 4986 (top 54.9%).
+- Top-50% threshold at the same snapshot: 9.533, leaving a 0.394 RMSE gap and 246 ranks.
+
+Decision: promote v006 as the new best competition model. The public gain is smaller than the full-fit local estimate but closely matches the frozen holdout direction and magnitude. Further work should add a distinct candidate signal or improve spatial-surface composition rather than retune the now-open gate protocol.

@@ -13,7 +13,7 @@ Selected on: 2026-06-20
 - Evaluation metric: RMSE
 - Target column: `tvt`
 - Submission format: `id,tvt`
-- Status: active; rules accepted, data downloaded, v001 through v005 evaluated
+- Status: active; rules accepted, data downloaded, v001 through v006 evaluated
 
 ## Fit For MSc Application
 
@@ -40,10 +40,10 @@ Selected on: 2026-06-20
   - Add well-level grouped validation.
   - Progress to gradient boosting once data structure is inspected.
 - First deliverable completed: 2026-06-20.
-- Current public score: 10.375.
-- Current public rank: 2903 / 4941 as of 2026-07-15.
-- Near-term target: score <= 9.567 (top 50% threshold as of 2026-07-15).
-- Stretch target: score <= 7.552 (top 30% threshold as of 2026-07-15).
+- Current public score: 9.927.
+- Current public rank: 2739 / 4986 (top 54.9%) as of 2026-07-16.
+- Near-term target: score <= 9.533 (top 50% threshold as of 2026-07-16).
+- Stretch target: score <= 7.540 (top 30% threshold as of 2026-07-16).
 
 ## Improvement Log
 
@@ -60,3 +60,4 @@ Selected on: 2026-06-20
 | 2026-07-15 | v003b | Matched contact override with particle fallback | - | 12.070 | Same as v002, confirming hidden scoring used fallback; submission ref 54706935 |
 | 2026-07-15 | v004 | Likelihood-ranked 8-seed particle paths with regularized convex blend | 12.8408 fixed / 12.9485 nested OOF | 11.539 | New best; rank 3105 / 4937; submission ref 54710525 |
 | 2026-07-15 | v005 | Dense cross-well formation surfaces blended with v004 | 11.5177 fixed / 11.5993 OOF / 11.7181 holdout | 10.375 | New best; rank 2903 / 4941; submission ref 54714127 |
+| 2026-07-16 | v006 | Five-feature well-level reliability gate over the fixed v004/v005 trajectory | 10.8147 fixed / 10.8834 OOF / 11.1830 holdout | 9.927 | New best; rank 2739 / 4986; submission ref 54751434 |

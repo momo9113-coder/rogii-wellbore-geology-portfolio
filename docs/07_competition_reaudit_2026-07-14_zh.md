@@ -11,15 +11,24 @@
 ## 当前事实
 
 - 比赛截止：2026-08-05 23:59 UTC；
-- 当前队伍数：4,882；
+- 当前队伍数：4,986；
 - 首次提交分数：15.883；
-- 当前排名：4,041 / 4,882，约为前 82.8%；
-- 前 50% 门槛：9.605；
-- 前 30% 门槛：7.568；
-- 前 20% 门槛：7.243；
+- 当前 v006 分数：9.927；
+- 当前排名：2,739 / 4,986，约为前 54.9%；
+- 前 50% 门槛：9.533；
+- 前 30% 门槛：7.540；
+- 前 20% 门槛：7.224；
 - 榜首：4.859。
 
-当前成绩不能写成 CV 亮点，只能证明数据、kernel 和提交链路已经跑通。
+当前成绩仍不能写成 `top 50%`，但已经能作为工程项目的量化证据：Public RMSE 从 15.883 降至 9.927，累计下降 37.5%，并有固定 discovery/holdout、五折 OOF、失败实验和 notebook-only 部署证据。
+
+## 2026-07-16 检查点更新
+
+- v006 的五折 OOF 为 10.8834，冻结 579 井 holdout 为 11.1830；
+- v006 Public LB 为 9.927，方向与冻结 holdout 一致；
+- 距前 50% 还差 0.394 RMSE 和 246 个名次；
+- 原检查点中的“有清晰证据表明空间/对齐信号能持续降低逐井误差”已经满足；
+- 因此保留最多一轮 v007，但必须引入独立信号，不能继续针对已解封 holdout 调整 v006 gate。
 
 ## 为什么不换到 Playground S6E7
 
@@ -49,19 +58,19 @@ Playground S6E7 是健康状态三分类，数据规模适中、balanced accurac
 满足至少一项：
 
 - 可信井级 CV <= 9.5；
-- Public LB <= 9.605，即进入前 50%；
+- Public LB <= 9.533，即进入前 50%；
 - 有清晰证据表明 typewell/GR 对齐能持续降低逐井误差。
 
 若全部未达到，不再追求排行榜名次。保留 ROGII，转为强调严谨验证、失败分析和工程实现的 case study，并把时间投入其他 GitHub 项目。
 
 ### 2026-07-27 检查点
 
-- 目标：Public LB <= 7.568，约前 30%；
-- 可接受：Public LB <= 9.605，且仓库有强验证、误差分析和可复现 pipeline；
+- 目标：Public LB <= 7.540，约前 30%；
+- 可接受：Public LB 接近 9.533，且仓库有强验证、误差分析和可复现 pipeline；
 - 不建议为了榜单继续做无解释的大规模 blend。
 
 ## 对申请的正确表述
 
-在达到可引用排名前，不写 `top X%`。可以写：
+在达到可引用排名前，不写 `top X%`。当前可以写：
 
-> Developed a reproducible engineering-ML pipeline for a Featured Kaggle competition, covering well-level validation, signal-alignment features, error analysis, notebook-only deployment, and leaderboard evaluation.
+> Developed a reproducible engineering-ML pipeline for a Featured Kaggle competition, reducing Public RMSE by 37.5% through leakage-controlled well-level validation, physics-informed filtering, spatial formation transfer, and notebook-only deployment.

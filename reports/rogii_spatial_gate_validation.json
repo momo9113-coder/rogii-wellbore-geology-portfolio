@@ -1,0 +1,37 @@
+{
+  "method": "reliability-gated cross-well spatial and particle blend",
+  "data_dir": "C:\\Users\\w\\Desktop\\kaggle\\data\\raw\\rogii-wellbore-geology-prediction",
+  "wells": 773,
+  "rows": 3783989,
+  "elapsed_seconds": 915.5303809642792,
+  "target_safety": {
+    "gate_features_use_only_tvt_input": true,
+    "target_well_excluded_from_spatial_knn": true,
+    "pseudo_train_fraction": 0.6
+  },
+  "gate": {
+    "model_class": "ridge-regularized linear well gate",
+    "feature_names": [
+      "pseudo_alpha",
+      "pseudo_log_rmse_ratio",
+      "prefix_log_scale",
+      "evaluation_log_neighbor_distance",
+      "evaluation_log_spatial_disagreement"
+    ],
+    "alpha_bounds": [
+      0.0,
+      1.5
+    ],
+    "alpha_min": 0.0,
+    "alpha_mean": 1.411211526961159,
+    "alpha_max": 1.5,
+    "alpha_clipped_low_count": 4,
+    "alpha_clipped_high_count": 589
+  },
+  "method_rmse": {
+    "v004_robust_blend": 12.840755224041432,
+    "v005_spatial_blend": 11.517705068717138,
+    "v006_reliability_gate": 10.814717220258435
+  },
+  "improvement_vs_v005": 0.7029878484587027
+}
